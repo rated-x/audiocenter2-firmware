@@ -1,0 +1,353 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Radio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#111418">
+<link rel="apple-touch-icon" href="/icon.png"><link rel="icon" href="/icon.png"><title>AudioCenter</title><style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#111418;color:#e8ecf1;font:16px/1.4 -apple-system,system-ui,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:520px;margin:auto;padding:12px 14px calc(92px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:8px;margin:4px 0 12px}h1{font-size:20px;margin:0;flex:1}
+h2{font-size:15px;margin:0 0 10px;color:#b7c0cc;font-weight:600}
+.m{font-size:12px;background:#2a313a;color:#b7c0cc;border-radius:20px;padding:4px 10px;white-space:nowrap}
+.k{background:#1b2027;border-radius:16px;padding:16px;margin-bottom:12px}
+.g{color:#8e98a6;font-size:14px}.mitte{text-align:center}
+button,select,input,textarea{font:inherit;color:inherit;background:#2a313a;border:1px solid #3a424d;border-radius:12px;padding:10px 12px;min-height:44px;min-width:0}
+button{cursor:pointer}button:active{background:#3a424d}button:disabled{opacity:.4}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #8cc8ff}
+.p{background:#f2a93b;color:#111418;border-color:#f2a93b;font-weight:600}.p:active{background:#d8922a}
+.r{display:flex;gap:8px;align-items:center;margin-top:10px}.r>*{flex:1}.r>.x{flex:none}
+.z{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #262c35;min-height:46px}.z:first-of-type{border-top:0}
+.z>:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.z>:last-child:not(button):not(select):not(input){text-align:right;color:#b7c0cc}
+.f{font-size:52px;font-weight:600;color:#f2a93b;line-height:1.1;letter-spacing:-1px}.f small{font-size:20px;letter-spacing:0}
+.n{font-size:22px;font-weight:600;min-height:1.4em}.rt{min-height:2.8em;color:#b7c0cc}
+.kn{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:8px}.kn button{flex:1;padding:10px 4px}
+#ea{flex:none;width:64px;height:64px;border-radius:50%;font-size:26px;padding:0}
+.ka{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ka button{padding:10px 6px;overflow:hidden;text-overflow:ellipsis}
+.ka b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ka .an{border-color:#f2a93b;border-width:2px}
+input[type=range]{width:100%;padding:0;min-height:36px;accent-color:#f2a93b;background:none;border:0}
+input[type=checkbox]{width:24px;height:24px;min-height:0;accent-color:#f2a93b;flex:none}
+.ba{height:8px;background:#2a313a;border-radius:4px;overflow:hidden}.ba i{display:block;height:100%;background:#f2a93b;width:0}
+.s{padding:6px 10px;min-height:44px;min-width:44px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#171b21;border-top:1px solid #262c35;display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:104px;background:none;border:0;border-radius:0;color:#8e98a6;font-size:11px;padding:8px 0}
+nav svg{display:block;margin:0 auto 3px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav .an{color:#f2a93b;font-weight:600}
+canvas{width:100%;display:block;border-radius:8px}#d,#bv{image-rendering:pixelated;background:#1426aa}textarea{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;resize:none;margin-top:10px}
+#ml{position:fixed;left:14px;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));max-width:492px;margin:auto;background:#e8ecf1;color:#111418;border-radius:12px;padding:12px 14px;z-index:5}
+#ml.fe{background:#e58c7a}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:50vh;overflow:auto;margin:10px 0 0}
+[hidden]{display:none!important}summary{cursor:pointer;font-weight:600;min-height:28px}details>:nth-child(2){margin-top:12px}
+.tg{display:flex;gap:4px}.tg button{flex:1;padding:8px 0;border-radius:8px}.tg .an{background:#f2a93b;color:#111418;font-weight:600}
+</style></head><body><main>
+<header><h1 id="ti">AudioCenter</h1><span class="m" id="mn">–</span><span class="m" id="mu">–</span></header>
+<div class="k" id="weg" hidden>Das Radio antwortet nicht. Ausgeschaltet trennt es sich vom WLAN und lässt sich dann nur am Gerät oder über den Zeitplan einschalten.</div>
+
+<section id="s0">
+<div class="k mitte"><div class="g" id="zu">UKW</div><div class="n" id="na"></div><div class="f" id="ff"><span id="fr">–</span> <small>MHz</small></div>
+<div class="rt" id="rt"></div><div class="m" id="du" style="display:inline-block;margin:6px 0;color:#f2a93b;white-space:normal" role="status" hidden></div><div class="ba" id="eg"><i id="eb"></i></div><div class="g" id="et" style="margin-top:6px">–</div>
+<div class="kn"><button id="vz" aria-label="vorheriger Sender">⏮&#xFE0E;</button><button id="mi" aria-label="0,1 MHz zurück">−0,1</button><button id="ea" class="p" aria-label="Ein und Aus">⏻</button><button id="pl" aria-label="0,1 MHz vor">+0,1</button><button id="nz" aria-label="nächster Sender">⏭&#xFE0E;</button></div>
+<div class="r" id="iu" hidden><button id="ix">Zurück auf UKW</button></div>
+<div class="r" id="fz"><input id="fe" inputmode="decimal" placeholder="Frequenz, z. B. 107,6" aria-label="Frequenz in MHz"><button class="x" id="fl">Einstellen</button></div></div>
+<div class="k"><div class="z"><h2 style="margin:0">Lautstärke</h2><span id="lt">–</span></div><div class="r" style="margin:0"><button class="s x" id="lm" aria-label="leiser">−</button><input type="range" id="la" min="0" max="32" aria-label="Lautstärke"><button class="s x" id="lp" aria-label="lauter">+</button></div><div class="r"><button id="lx" aria-pressed="false">Stumm</button></div></div>
+<div class="k"><h2>Favoriten</h2><div class="ka" id="kf"></div><h2 style="margin-top:16px">Internetradio</h2><div class="ka" id="ki"></div></div>
+<div class="k" id="zk" hidden><h2>Zuletzt gehört</h2><div class="ka" id="zg"></div></div>
+<details class="k" id="vk"><summary>Verkehrsmeldungen<span id="vn"></span></summary><div class="r" id="vq" style="margin:0 0 6px" hidden><input id="vf" placeholder="Straße oder Ort, z. B. A7" aria-label="In den Verkehrsmeldungen suchen"></div><div id="vl"></div>
+<p class="g">Kommen über Antenne mit dem UKW-Sender (TMC), das Radio braucht dafür kein Internet. Eine Meldung verschwindet 20 Minuten, nachdem sie zuletzt gesendet wurde. Orte und Texte: Bundesanstalt für Straßenwesen, LCL 22.0 und ECL 4.01, CC BY 4.0, für das Radio umgewandelt.</p></details>
+<div class="k"><h2>Welches Lied war das?</h2><div class="r" id="lq" style="margin:0 0 6px" hidden><input id="lf" placeholder="Titel, Interpret oder Sender" aria-label="In den Titeln suchen"></div><div id="ll"></div>
+<div class="r"><button id="lb">Alle anzeigen</button><button id="lc" hidden>Als CSV</button><button id="le" hidden>Leeren</button></div>
+<p class="g">Merkt sich die letzten 200 Titel des laufenden Senders, bei UKW aus dem Radiotext. Sender ohne Titel im Radiotext tauchen hier nicht auf. Antippen sucht das Lied bei YouTube.</p></div>
+</section>
+
+<section id="s1" hidden>
+<div class="k"><div class="ba"><i id="sb"></i></div><p class="g" id="st">Noch kein Suchlauf</p>
+<div class="r"><button class="p" id="su">Suchlauf starten</button><button id="sx" hidden>Abbrechen</button></div>
+<label class="z" style="border:0"><span>Nur starke Sender (ab 40 dBµV)</span><input type="checkbox" id="sn"></label>
+<div class="g">Die Sender stehen nach etwa 6 Sekunden da. Danach hört das Radio unbekannte Sender kurz ab, um ihre Namen zu lesen (2 bis 12 Sekunden je Sender). Der Ton ist so lange aus, du kannst jederzeit abbrechen. Bekannte Namen merkt es sich.</div></div>
+<div class="k"><div id="sl"></div></div>
+</section>
+
+<section id="s2" hidden>
+<div class="k mitte"><div class="g">Lesbare RDS-Blöcke</div><div class="f"><span id="aw">–</span> <small>%</small></div><div class="ba"><i id="ab"></i></div>
+<p class="g" id="ah">Bester Wert: –</p><canvas id="ac" width="460" height="120" aria-label="Verlauf der letzten 60 Sekunden"></canvas><div class="g">letzte 60 Sekunden</div>
+<div class="r"><button id="ar">Bestwert zurücksetzen</button><button id="at">Ton aus</button></div></div>
+<div class="k"><h2>Empfang</h2><div id="ad"></div><p class="g">Antenne langsam bewegen und nach jeder Bewegung ein paar Sekunden warten. Je höher der Prozentwert, desto besser. Die Feldstärke misst das Radio nur beim Suchlauf.</p>
+<div class="r"><button id="am">Feldstärke neu messen (Suchlauf)</button></div></div>
+<div class="k"><h2>Vom Sender mitgeschickt (RDS)</h2><div id="as"></div></div>
+<div class="k" id="afk" hidden><h2>Derselbe Sender auf anderen Frequenzen</h2><div class="ka" id="af2"></div><p class="g">Diese Liste schickt der Sender selbst mit. Antippen stellt die Frequenz ein. Die Feldstärke steht dabei, wenn der letzte Suchlauf sie gemessen hat.</p></div>
+<details class="k"><summary>RDS-Datengruppen und Tuner</summary><div id="ag"></div><p class="g">Der Tuner liefert rund 11 Gruppen je Sekunde, sichtbar ist davon jeweils die letzte. Die Zahlen sind also eine Stichprobe seit dem Einschalten des Senders.</p></details>
+</section>
+
+<section id="s3" hidden>
+<div class="k"><h2>Favoriten</h2><div id="fv"></div>
+<div class="r"><button id="fa">Aktuellen Sender dazu</button><button class="p" id="fs" disabled>Speichern</button></div>
+<p class="g">Bei neuen Sendern oder anderer Reihenfolge startet das Radio nach dem Speichern neu (etwa 45 Sekunden). Umbenennen geht ohne Neustart.</p></div>
+<div class="k"><h2>Aus dem Suchlauf</h2><div id="fu"></div></div>
+<div class="k"><h2>Internetsender</h2><div id="il"></div>
+<div class="r"><input id="in" maxlength="40" placeholder="Name" aria-label="Name des Internetsenders"></div><div class="r"><input id="ia" maxlength="180" placeholder="http://…" aria-label="Adresse des Internetsenders" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="x" id="ip">Dazu</button></div>
+<p class="g">Höchstens 10 Sender, MP3 oder AAC. AAC spielt das Radio in Mono. HTTPS-Adressen gehen auch, das Radio ruft sie unverschlüsselt ab. Änderungen speichern sich von selbst und ohne Neustart. Am Radio stehen sie unter Mode → Internet-Radio → Fav.</p>
+<form id="if"><div class="r"><input id="iq" placeholder="Sender suchen, z. B. Rock" aria-label="Internetsender suchen"><button class="x">Suchen</button></div></form><div id="ie"></div>
+<p class="g">Die Suche fragt von diesem Gerät aus das Verzeichnis radio-browser.info ab. Gezeigt werden nur Sender, deren Adresse zum Radio passt.</p></div>
+<div class="k"><h2>UKW als CSV-Datei</h2><div class="r"><button id="ce">Exportieren</button><button id="ci">Importieren</button></div><input type="file" id="cd" accept=".csv,text/csv,text/plain" hidden></div>
+</section>
+
+<section id="s4" hidden>
+<div class="k"><h2>Einschlaf-Timer</h2><div class="tg" id="tm"></div><p class="g" id="tt"></p></div>
+<div class="k"><h2>Zeitplan</h2><label class="z"><span>Radio nach Zeitplan schalten</span><input type="checkbox" id="zp"></label>
+<div class="tg" id="zt"></div><div class="r"><label>Ein <input type="time" id="ze"></label><label>Aus <input type="time" id="za"></label></div>
+<div class="r"><button class="p" id="zs">Zeitplan speichern</button></div><p class="g">Schaltet nur, wenn die Uhr des Radios gestellt ist. Sommerzeit wird berücksichtigt.</p></div>
+<details class="k"><summary>Verkehrsdurchsagen</summary>
+<label class="z"><span>Bei Durchsagen lauter stellen</span><input type="checkbox" id="da"></label>
+<label class="z"><span>Lautstärke der Durchsage</span><select id="dl"></select></label>
+<label class="z"><span>Auch wenn der Ton aus ist</span><input type="checkbox" id="dm"></label>
+<p class="g">Gilt nur bei UKW und nur für den Sender, der gerade läuft. Danach stellt das Radio die vorige Lautstärke wieder ein. Ist es schon lauter oder drehst du währenddessen selbst, bleibt es dabei. Die höchste Lautstärke gilt auch hier.</p></details>
+<details class="k"><summary>Anzeige und Klang</summary>
+<label class="z"><span>Displayhelligkeit</span><select id="eh"><option value="-1">vom Radio gesteuert</option><option value="0">aus</option><option value="1">gedimmt</option><option value="2">hell</option></select></label>
+<label class="z"><span>Uhr am Display<br><span class="g">Umstellen startet das Radio neu</span></span><select id="eu"><option value="24">24 Stunden</option><option value="12">12 Stunden</option></select></label>
+<label class="z"><span>Höchste Lautstärke</span><select id="ev"></select></label>
+<label class="z"><span>Lautstärke beim Einschalten</span><select id="es"><option value="-1">wie zuletzt</option></select></label>
+<label class="z"><span>Bass</span><select id="eba"></select></label><label class="z"><span>Höhen</span><select id="eho"></select></label>
+<p class="g">Bass und Höhen wirken beim Internetradio, bei UKW vermutlich nicht. Bei 0 bleibt der Werksklang.</p></details>
+<details class="k" id="bk"><summary>Startbild</summary><canvas id="bv" width="128" height="64" aria-label="Vorschau des Startbilds"></canvas><p class="g" id="bs"></p>
+<div class="tg" id="bm" style="margin-top:10px"></div>
+<div class="r"><button id="bw">Bild auswählen</button></div><input type="file" id="bd" accept="image/*" hidden>
+<div id="bo" hidden><label class="z"><span>Helligkeit</span><input type="range" id="bh" min="-100" max="100" value="0" style="flex:1"></label>
+<label class="z"><span>Hell und dunkel tauschen</span><input type="checkbox" id="bi"></label><label class="z"><span>Punktraster<br><span class="g">gut für Fotos, bei Logos besser aus</span></span><input type="checkbox" id="br"></label>
+<label class="z"><span>Fläche ganz ausfüllen<br><span class="g">schneidet überstehende Ränder ab</span></span><input type="checkbox" id="bf"></label></div>
+<div id="bx" hidden><textarea id="bt" rows="5" aria-label="Text neben dem Bild, bis zu 5 Zeilen mit je 12 Zeichen" spellcheck="false"></textarea><p class="g">Bis zu 5 Zeilen mit je 12 Zeichen.</p></div>
+<div class="r"><button class="p" id="bg">Speichern</button><button id="bz">Zurück zum Original</button></div>
+<p class="g">Erscheint beim nächsten Start. Das 1&amp;1-Logo ganz am Anfang bleibt, es gehört zum Startprogramm des Radios. Umgerechnet wird auf diesem Gerät, das Bild selbst wird nicht übertragen.</p></details>
+<details class="k"><summary>Tasten am Gerät und Tastensperre</summary><canvas id="d" width="128" height="64"></canvas><div id="fb"></div>
+<label class="z" style="margin-top:10px"><span>Tasten am Gerät sperren<br><span class="g">Ein/Aus geht weiter. Gilt bis zum nächsten Neustart.</span></span><input type="checkbox" id="ts"></label><label class="z"><span>Auch die Infrarot-Fernbedienung sperren<br><span class="g">Ein/Aus und Snooze gehen weiter.</span></span><input type="checkbox" id="tf"></label></details>
+<details class="k" id="irk"><summary>Infrarot-Fernbedienung</summary><div id="ft"></div><p class="g">Gilt, solange der Sender auf dem Display steht. In Menüs wirken die Tasten wie im Original. Ist am Gerät ein Wecker gestellt, gehört Snooze dem Wecker.</p></details>
+<details class="k" id="kwk"><summary>Passwort</summary><p id="kws"></p><form id="kwf"><input value="admin" autocomplete="username" hidden><div class="r"><input id="kw1" type="password" maxlength="32" placeholder="Neues Passwort" aria-label="Neues Passwort" autocomplete="new-password"></div><div class="r"><input id="kw2" type="password" maxlength="32" placeholder="Wiederholen" aria-label="Neues Passwort wiederholen" autocomplete="new-password"></div><div class="r"><button class="p">Speichern</button><button type="button" id="kwx">Passwort entfernen</button></div></form><p class="g">Gilt für Webseite (Benutzer <b>admin</b>) und Telnet. 4 bis 32 Zeichen, keine Umlaute oder Leerzeichen. Es wird unverschlüsselt übertragen, nimm also keins, das du woanders benutzt. Vergessen? Beim Einstecken VOL. und Ein/Aus gedrückt halten, dann den Stecker ziehen und das Radio normal starten.</p></details>
+<details class="k" id="nk"><summary>Name im Netz</summary><form id="nf"><div class="r"><input id="nn" maxlength="24" placeholder="radio" aria-label="Name im Netz" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"><button class="p x">Speichern</button></div></form><p class="g" id="ng"></p>
+<p class="g">Erlaubt sind Buchstaben, Ziffern und Bindestriche, höchstens 24 Zeichen, keine Umlaute. Leer lassen stellt den Standard wieder her. Die .local-Adresse gilt sofort. Der Router erfährt den neuen Namen erst, wenn das Radio neu startet.</p></details>
+<details class="k" id="wk"><summary>WLAN</summary><p class="g" id="wl" hidden>Das Netzwerkkabel steckt, deshalb ist WLAN aus. Ziehst du es, startet das Radio neu und nimmt wieder WLAN. Netze kannst du trotzdem schon eintragen.</p><div id="wp"></div><div class="r"><button id="ws">Netze suchen</button></div><div id="wn"></div>
+<form id="wf"><div class="r"><input id="ssid" maxlength="32" placeholder="Netzname" aria-label="Netzname" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
+<div class="r"><input id="psk" type="password" maxlength="63" placeholder="Passwort" aria-label="Passwort" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"></div>
+<label class="z" style="border:0"><span>Passwort anzeigen</span><input type="checkbox" id="wz"></label><label class="z"><span>Gleich mit diesem Netz verbinden</span><input type="checkbox" id="wv"></label>
+<div class="r"><button class="p">Speichern und neu starten</button></div></form><p class="g">Klappt die Verbindung nicht, kommen nach rund 4 Minuten die alten Einstellungen zurück.</p></details>
+<details class="k"><summary>Uhr und Datensperre</summary><div class="z"><span>Uhr des Radios</span><span id="uz">–</span></div><div class="r"><button id="us">Uhr nach diesem Gerät stellen</button></div>
+<label class="z"><span>Datensperre am iPhone-Hotspot<br><span class="g" id="ds"></span></span><input type="checkbox" id="dx"></label></details>
+<details class="k" id="yk"><summary>System</summary><div id="sy"></div><div class="r"><button id="nb">Radio neu starten</button></div></details>
+<details class="k" id="pk"><summary>Protokoll</summary><div class="tg" id="pf"></div><pre id="pr"></pre><div class="r"><button id="ph">Herunterladen</button><button id="px">Leeren</button></div><p class="g">Liegt nur im Arbeitsspeicher und ist nach einem Neustart leer.</p></details>
+<details class="k" id="fk"><summary>Firmware-Update</summary><div id="fi"></div><div class="ba" id="fp" hidden><i id="fb2"></i></div>
+<div class="r"><button id="fh">Firmware auswählen</button><button id="fx" hidden>Verwerfen</button></div><div class="r" id="fr2" hidden><button class="p" id="fg">Jetzt installieren</button></div><input type="file" id="fd2" hidden>
+<p class="g">Die Datei wird erst übertragen und geprüft, geschrieben wird erst nach „Jetzt installieren“. Das Radio startet dafür neu, das dauert etwa 2 Minuten. <b>Zieh in dieser Zeit nicht den Stecker</b>, sonst startet das Radio nicht mehr und du musst die Firmware über USB einspielen. Einstellungen, Favoriten und WLAN bleiben erhalten.</p></details>
+<details class="k" id="ak"><summary>Webprogramm-Update</summary><div id="av"></div><div class="r"><button id="ah2">App-Paket einspielen</button><button id="ao">Vorige Fassung</button></div><input type="file" id="af" hidden>
+<div id="aw2"></div><p class="g">Tauscht nur dieses Webprogramm. Die neue Fassung muss erst einen Probelauf bestehen.</p></details>
+<details class="k"><summary>Einstellungen sichern</summary><div class="r"><button id="xe">Exportieren</button><button id="xi">Importieren</button></div><input type="file" id="xd" accept=".json,application/json" hidden>
+<div class="r"><button id="xr">Auf Standard zurücksetzen</button></div><p class="g">Enthält Favoriten, Internetsender, Zeitplan, Anzeige, Name und Startbild, keine Passwörter. Zurücksetzen lässt Favoriten, WLAN, Name, Startbild und Passwort stehen.</p></details>
+<details class="k"><summary>Über diese Firmware</summary><p class="g">Freie Software unter der GNU GPL Version 2 oder später, ohne jede Gewähr. Kein Produkt von 1&amp;1 oder Sagemcom. AAC-Dekoder: Code from FAAD2 is copyright (c) Nero AG, www.nero.com. Ortstabelle: Bundesanstalt für Straßen- und Verkehrswesen, LCL 22.0, CC BY 4.0, bearbeitet.</p></details>
+<details class="k"><summary>Siri und Kurzbefehle</summary><p class="g">In der Kurzbefehle-App „Inhalte von URL abrufen“ wählen, Methode POST, Header <b>X-Radio</b> mit Wert <b>1</b>. Mit Passwort zusätzlich Header <b>Authorization</b> mit dem Wert „Basic “ und dahinter admin:PASSWORT in Base64 (dafür gibt es die Aktion „Base64-codieren“).</p><pre id="si"></pre></details>
+</section>
+</main><nav id="nv"></nav><div id="ml" role="status" hidden></div>
+<script>
+const el=i=>document.getElementById(i),mhz=k=>((875+k)/10).toFixed(1).replace('.',','),db=r=>Math.round(20*Math.log10(Math.max(r,1)*.043));
+const mk=(t,p,...k)=>{const e=Object.assign(document.createElement(t),p||{});e.append(...k);return e};
+const leer=(i,...k)=>{const e=el(i);e.textContent='';e.append(...k);return e};
+const zeile=(a,...b)=>mk('div',{className:'z'},mk('span',{},a),...b),kn=(t,f,c,l)=>{const b=mk('button',{textContent:t,className:c||'s',onclick:f});if(l)b.setAttribute('aria-label',l);return b};
+let D=null,fv=[],fd=false,fund=[],suchS=0,suchU=0,E=null,W=null,P=[],pf='',tab=0,lz=0,mlt,rueck=0,neu=0;
+function sag(t,f){const m=el('ml');m.textContent=t;m.className=f?'fe':'';m.hidden=false;clearTimeout(mlt);mlt=setTimeout(()=>m.hidden=true,f?6000:3500)}
+async function post(u,b){let r;try{r=await fetch('/api/'+u,{method:'POST',headers:{'X-Radio':'1'},body:b instanceof Blob?b:b?new URLSearchParams(b):undefined})}catch(x){sag('Radio nicht erreichbar',1);return null}
+const t=await r.text();if(!r.ok){sag(t.trim()=='ungueltig'?'Geht gerade nicht':t.trim(),1);return null}try{return JSON.parse(t)}catch(x){return{}}}
+const holj=async u=>{const r=await fetch('/api/'+u);if(!r.ok)throw 0;return r.json()};
+function sicher(b,f){if(b.dataset.j){delete b.dataset.j;b.textContent=b.dataset.t;f();return}b.dataset.t=b.textContent;b.dataset.j=1;b.textContent='Wirklich?';setTimeout(()=>{if(b.dataset.j){delete b.dataset.j;b.textContent=b.dataset.t}},4000)}
+function laden(n,t,a){const u=URL.createObjectURL(new Blob([t],{type:a}));mk('a',{href:u,download:n}).click();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+const wach=()=>{neu=Date.now();sag('Das Radio startet neu, das dauert etwa 45 Sekunden.')};
+
+const SY=['<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l9-5"/><circle cx="8" cy="14" r="2.5"/><path d="M14 12h4M14 16h4"/>','<circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/>','<path d="M12 11v10M8 7a5 5 0 000 8M16 7a5 5 0 010 8M5 4a9 9 0 000 14M19 4a9 9 0 010 14"/>','<path d="M12 3l2.7 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17.2 6.4 20.3 7.6 14 3 9.6l6.3-.8z"/>','<path d="M4 7h16M4 12h16M4 17h16"/>'];
+const TN=['Radio','Suchlauf','Antenne','Favoriten','Mehr'];
+TN.forEach((t,i)=>{const b=mk('button',{onclick:()=>geh(i)});b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+SY[i]+'</svg>'+t;el('nv').append(b)});
+function geh(i){tab=i;for(let k=0;k<5;k++){el('s'+k).hidden=k!=i;el('nv').children[k].className=k==i?'an':''}el('ti').textContent=i?TN[i]:'AudioCenter';scrollTo(0,0);if(i==2)hist=[];if(i==4)mehr();takt()}
+
+const RN={},rds=l=>l.forEach(x=>{if(x.rds)RN[x.kanal]=x.rds}),name=k=>(fv.find(f=>f.kanal==k)||{}).name||RN[k]||'';let fvda=false,ivda=false,erst='';
+async function setze(k){if(k<0||k>205)return;if(D){D.kanal=k;D.radiotext='';D.internet.an=false}letzte=null;zeig();if(await post('kanal?k='+k))setTimeout(hol,700)}
+async function ispiel(n){if(D&&D.sperre.hotspot&&!D.sperre.an&&!ispiel.w){ispiel.w=1;return sag('Über den Hotspot kostet das rund 58 MB pro Stunde. Zum Starten noch einmal tippen.')}
+if(await post('internet/spielen?nr='+n)){if(D){D.internet={an:true,laeuft:false,wechselt:true,nr:n,name:iv[n-1].name,titel:'',fehler:''};zeig()}setTimeout(hol,1200)}}
+let iv=[],id=false,ifm='';
+function nachbar(d){if(D&&D.internet.an){if(id||!iv.length)return sag(iv.length?'Wird noch gespeichert':'Noch keine Internetsender');const n=D.internet.nr;return ispiel(n?(n-1+d+iv.length)%iv.length+1:1)}
+const l=[...new Set([...fv.map(f=>f.kanal),...fund.map(f=>f.kanal)])].sort((a,b)=>a-b);if(!l.length){sag('Erst Favoriten anlegen oder einen Suchlauf machen');return}
+const k=D?D.kanal:0,n=d>0?l.find(x=>x>k):l.filter(x=>x<k).pop();setze(n===undefined?(d>0?l[0]:l[l.length-1]):n)}
+const kachel=(k)=>{const b=mk('button',{onclick:()=>setze(k),className:D&&!D.internet.an&&D.kanal==k?'an':''},mk('b',{textContent:name(k)||mhz(k)}));b.append(mk('span',{className:'g',textContent:name(k)?mhz(k):'MHz'}));return b};
+let letzte=null,guete=null,best=null,hist=[],kaK='';
+function zeig(){if(!D)return;el('fr').textContent=mhz(D.kanal);el('na').textContent=name(D.kanal);el('rt').textContent=D.suche?'Suchlauf läuft …':D.an?D.radiotext:'';
+const I=D.internet;for(const i of['ff','eg','et','fz','mi','pl'])el(i).hidden=I.an;el('iu').hidden=!I.an;if(I.fehler!=ifm){ifm=I.fehler;if(ifm)sag('Internetradio: '+ifm,1)}
+el('zu').textContent=I.an?'Internetradio':D.an?'UKW':'UKW · ausgeschaltet';if(I.an){el('na').textContent=I.name;el('rt').textContent=I.wechselt?'Radio schaltet um …':!I.laeuft?'Verbindet …':I.titel!=I.name?I.titel:''}else if(I.wechselt)el('rt').textContent='Radio schaltet auf UKW …';el('du').hidden=!D.durchsage.laeuft;el('du').textContent='▶ Verkehrsdurchsage läuft'+(D.durchsage.angehoben?', Lautstärke angehoben':'');el('eb').style.width=el('ab').style.width=(guete===null?0:guete)+'%';
+const f=fund.find(x=>x.kanal==D.kanal),w=f?' · '+db(f.rssi)+' dBµV beim Suchlauf':'';el('et').textContent=(guete===null?'kein RDS empfangen':'RDS '+(guete>=90?'gut':guete>=60?'mittel':'schwach')+' ('+Math.round(guete)+' %)')+w;
+el('ea').setAttribute('aria-pressed',D.an);if(Date.now()-lz>2500){const m=D.laut==0||D.stumm;el('at').textContent=m?'Ton an':'Ton aus';el('lx').textContent=m?'Ton wieder an':'Stumm';el('lx').className=m?'p':'';el('lx').setAttribute('aria-pressed',m);el('la').max=D.laut_max;el('la').value=D.laut;el('lt').textContent=D.laut<0?'–':D.stumm?'stumm':D.laut+' von '+D.laut_max}
+const kk=JSON.stringify([RN,fv,D.zuletzt,D.kanal,iv,I.an,I.nr]);if(kk!=kaK){kaK=kk;leer('kf',...fv.map(f=>kachel(f.kanal)),mk('button',{onclick:()=>geh(3),textContent:'+ Verwalten'}));leer('ki',...iv.map((s,i)=>mk('button',{className:I.an&&I.nr==i+1?'an':'',onclick:()=>id?sag('Wird noch gespeichert, gleich noch einmal tippen'):ispiel(i+1)},mk('b',{textContent:s.name}),mk('span',{className:'g',textContent:'Internet'}))));el('zk').hidden=!D.zuletzt.length;leer('zg',...D.zuletzt.map(z=>kachel(z.kanal)))}
+el('wl').hidden=D.netz.modus!='kabel';el('mn').textContent=D.netz.modus=='kabel'?'LAN':D.sperre.hotspot?'Hotspot':D.netz.eth0&&!D.netz.wifi0?'LAN':'WLAN';el('mu').textContent=D.uhr_ok?new Date(D.uhr*1000).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}):'Uhr fehlt';
+if(tab==2){el('aw').textContent=guete===null?'–':Math.round(guete);el('ah').textContent='Bester Wert: '+(best===null?'–':Math.round(best)+' %');
+leer('ad',zeile('Sender',mk('span',{textContent:(name(D.kanal)?name(D.kanal)+', ':'')+mhz(D.kanal)+' MHz'})),zeile('RDS-Gruppen je Sekunde',mk('span',{textContent:rate===null?'–':rate.toFixed(1).replace('.',',')})),zeile('Feldstärke beim letzten Suchlauf',mk('span',{textContent:f?db(f.rssi)+' dBµV':'nicht gefunden'})));kurve();techn()}
+if(tab==4){el('uz').textContent=D.uhr_ok?new Date(D.uhr*1000).toLocaleString('de-DE'):'nicht gestellt';const s=D.sperre;el('dx').checked=s.an;el('ds').textContent=!s.an?'aus':s.aktiv?'aktiv, kein Internet':s.hotspot?'wird gleich aktiv':'an, wirkt nur am iPhone-Hotspot';
+el('ts').checked=D.tastensperre;el('tf').disabled=!D.tastensperre;el('tf').checked=D.fernsperre;el('tt').textContent=D.timer_s?'Schaltet in '+Math.ceil(D.timer_s/60)+' min aus':'';for(const b of el('tm').children)b.className=b.value=='0'&&!D.timer_s?'an':''}}
+let rate=null,A=null;
+const PT=['keine Angabe','Nachrichten','Aktuelles','Information','Sport','Bildung','Hörspiel und Literatur','Kultur','Wissenschaft','Unterhaltung','Pop','Rock','Unterhaltungsmusik','Leichte Klassik','Klassik','Sonstige Musik','Wetter','Wirtschaft','Kinder','Soziales','Religion','Anrufsendung','Reise','Freizeit','Jazz','Country','Landesmusik','Oldies','Volksmusik','Dokumentation','Alarmtest','Alarm'];
+const GR={'0':'Sendername und Alternativfrequenzen','1':'Programmnummer, Land','2':'Radiotext','3':'Ankündigung von Zusatzdiensten','4':'Uhrzeit','5':'Datenkanäle','6':'Senderinterne Daten','7':'Funkruf','8':'Verkehrsmeldungen (TMC)','9':'Notfallwarnung','10':'Name der Programmart','14':'Andere Programme des Hauses','15':'Schnellinfo'};
+function piText(p){const c=p[0],r=parseInt(p[1],16);return p+(c=='D'||c=='1'?' · Deutschland':'')+' · '+(['nur lokal','international','landesweit','überregional'][r]||'')+(r>3?'regional (Gebiet '+(r-3)+')':'')}
+const kom=(x,n)=>x.toFixed(n).replace('.',',');
+async function ant(){if(tab!=2||document.hidden)return;try{A=await holj('antenne')}catch(x){return}zeig()}
+function techn(){if(!A||!D)return;const l=(a,b)=>zeile(a,mk('span',{textContent:b})),f=(875+D.kanal)/10,w=299.792/f,r=D.rds,ja=b=>b?'✓ ja':'✕ nein';
+if(D.internet.an){leer('as',mk('span',{className:'g',textContent:'Gerade läuft Internetradio, dabei gibt es kein RDS.'}));el('afk').hidden=true;return}
+const da=A.kanal==D.kanal&&A.pi,z=[];
+if(!da)z.push(mk('span',{className:'g',textContent:A.rohdaten?'Auf dieser Frequenz kommt gerade kein lesbares RDS an. Nach einem Senderwechsel dauert es ein paar Sekunden.':'Die Rohdaten sind mit diesem Kernel nicht lesbar.'}));
+else{z.push(l('Sendername',A.ps||'wird gelesen …'),l('Senderkennung (PI)',piText(A.pi)),l('Programmart',PT[A.pty]+' ('+A.pty+')'),l('Verkehrsfunk-Sender',ja(A.tp)));
+if('ta'in A)z.push(l('Verkehrsdurchsage läuft',ja(A.ta)),l('Gerade läuft',A.musik?'Musik':'Sprache'));
+if(A.di_da&1)z.push(l('Sendet in Stereo',ja(A.di&1)));if(A.di_da&4)z.push(l('Ton komprimiert',ja(A.di&4)));if(A.di_da&8)z.push(l('Programmart wechselt',ja(A.di&8)));
+z.push(l('Titelerkennung (RadioText+)',A.rtplus?'✓ ja':'bisher nicht gesehen'),l('Verkehrsmeldungen für Navis (TMC)',A.tmc||A.gruppen['8A']?'✓ ja':'bisher nicht gesehen'));
+if(A.ct){const v=A.ct.versatz*30,m=((A.ct.std*60+A.ct.min+v)%1440+1440)%1440;z.push(l('Uhrzeit vom Sender',hm(m)+' Uhr (UTC'+(v<0?'−':'+')+kom(Math.abs(v)/60,v%60?1:0)+')'))}
+z.push(mk('div',{className:'z',style:'display:block'},'Radiotext',mk('div',{className:'g',textContent:D.radiotext||'–'})))}
+leer('as',...z);el('afk').hidden=!(da&&A.af.length);
+if(da)leer('af2',...A.af.slice().sort((a,b)=>a-b).map(k=>{const u=fund.find(x=>x.kanal==k);return mk('button',{className:k==D.kanal?'an':'',onclick:()=>setze(k)},mk('b',{textContent:mhz(k)}),mk('span',{className:'g',textContent:k==D.kanal?'jetzt':u?db(u.rssi)+' dBµV':'MHz'}))}));
+const g=da?Object.entries(A.gruppen).sort((a,b)=>b[1]-a[1]):[],s=g.reduce((a,x)=>a+x[1],0);
+leer('ag',...g.map(([k,n])=>l('Gruppe '+k+': '+(GR[k.slice(0,-1)]||'Zusatzdaten'),Math.round(100*n/s)+' %')),l('Blöcke fehlerfrei seit Start',r.bloecke_ok.toLocaleString('de-DE')),l('davon repariert',r.korrigiert.toLocaleString('de-DE')),l('Blöcke unlesbar',r.unkorrigierbar.toLocaleString('de-DE')),l('RDS-Datenrate',rate===null?'–':Math.min(1188,Math.round(rate*104))+' von 1188 Bit/s'),
+l('Wellenlänge',kom(w,2)+' m'),l('Ideale Drahtlänge (λ/4)',Math.round(w*25)+' cm'),l('Tuner','NXP TEA5991'),l('Suchlauf hält ab',A.tuner.stoprssi>0?db(A.tuner.stoprssi)+' dBµV':'–'),l('Rauschen dämpfen (Softmute)',A.tuner.softmute==1?'an':'aus'))}
+let LI=[],la2=false;
+async function lied(){if(tab||document.hidden)return;try{LI=(await holj('lieder')).lieder}catch(x){return}liz()}
+function liz(){el('lq').hidden=el('lc').hidden=el('le').hidden=!la2;el('lb').textContent=la2?'Weniger':'Alle anzeigen';const q=el('lf').value.trim().toLowerCase(),h=new Date().toDateString(),l=LI.filter(x=>!la2||!q||(x.text+' '+x.quelle).toLowerCase().includes(q)).slice(0,la2?200:5);
+const K=JSON.stringify([l,la2]);if(K==liz.k)return;liz.k=K;
+leer('ll',...l.map(x=>{const d=new Date(x.uhr*1000);return mk('div',{className:'z'},mk('a',{href:'https://www.youtube.com/results?search_query='+encodeURIComponent(x.text),target:'_blank',rel:'noopener noreferrer',style:'color:inherit;text-decoration:none'},x.text,mk('div',{className:'g',textContent:x.quelle})),mk('span',{className:'g',textContent:(d.toDateString()==h?'':d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'})+' ')+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}))}));if(!l.length)el('ll').append(mk('span',{className:'g',textContent:q&&la2?'Nichts gefunden':'Noch keine Titel gehört'}))}
+let VK=null;
+async function verk(){if(tab||document.hidden)return;try{VK=await holj('verkehr')}catch(x){return}vz()}
+const vart=s=>/^A ?\d/.test(s)?0:/^B ?\d/.test(s)?1:/^[LKS]t? ?\d/.test(s)?2:3;
+function vz(){if(!VK)return;const a=VK.meldungen,q=el('vf').value.trim().toLowerCase();el('vn').textContent=a.length?' ('+a.length+')':'';el('vq').hidden=a.length<6;if(!el('vk').open)return;
+const l=a.filter(m=>!q||[m.strasse,m.von,m.nach,...m.text,...m.zusatz].join(' ').toLowerCase().includes(q)).sort((x,y)=>vart(x.strasse)-vart(y.strasse)||x.strasse.localeCompare(y.strasse,'de',{numeric:true})||x.nach.localeCompare(y.nach,'de'));
+const K=JSON.stringify(l.map(m=>[m.strasse,m.von,m.nach,m.gerichtet,m.text,m.zusatz,m.seit]));if(K==vz.k&&l.length)return;vz.k=K;
+leer('vl',...l.map(m=>mk('div',{className:'z',style:'display:block'},mk('b',{textContent:[m.strasse,m.von?m.gerichtet?'von '+m.von+' Richtung '+m.nach:'zwischen '+m.von+' und '+m.nach:m.nach].filter(x=>x).join(', ')}),mk('div',{textContent:m.text.join(', ')}),mk('div',{className:'g',style:'text-align:left',textContent:[...m.zusatz,m.seit>17e8?'seit '+new Date(m.seit*1000).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr empfangen':''].filter(x=>x).join(' · ')}))));
+if(!l.length)el('vl').append(mk('span',{className:'g',textContent:a.length?'Nichts gefunden':!VK.tabelle?'Die Ortstabelle fehlt. Sie kommt mit der Firmware 1.0.':D&&D.internet.an?'Verkehrsmeldungen gibt es nur bei UKW.':VK.ortsliste==1?'Der Sender schickt Verkehrsmeldungen, gerade ist noch keine angekommen.':VK.ortsliste<0?'Von diesem Sender kamen noch keine Verkehrsmeldungen. Probier einen anderen öffentlich-rechtlichen Sender.':'Die Verkehrsmeldungen dieses Senders sind verschlüsselt oder gelten nicht für Deutschland.'}))}
+function kurve(){const c=el('ac'),x=c.getContext('2d'),t=Date.now();x.clearRect(0,0,460,120);x.strokeStyle='#3a424d';x.lineWidth=1;for(const y of[1,60,119]){x.beginPath();x.moveTo(0,y);x.lineTo(460,y);x.stroke()}
+hist=hist.filter(h=>t-h[0]<60000);x.strokeStyle='#f2a93b';x.lineWidth=3;x.beginPath();hist.forEach((h,i)=>{const a=460-(t-h[0])/60000*460,b=117-h[1]*1.14;i?x.lineTo(a,b):x.moveTo(a,b)});x.stroke()}
+let laeuft=false,fehl=0;
+async function hol(){if(laeuft||document.hidden)return;laeuft=true;try{const c=new AbortController(),o=setTimeout(()=>c.abort(),5000);let d;try{d=await(await fetch('/api/status',{signal:c.signal})).json()}finally{clearTimeout(o)}
+const t=Date.now(),r=d.rds;if(letzte&&letzte.k==d.kanal&&!d.suche){const v=letzte.r,n=r.bloecke_ok-v.bloecke_ok,g=r.korrigiert-v.korrigiert,u=r.unkorrigierbar-v.unkorrigierbar,s=n+g+u,dt=(t-letzte.t)/1000;
+if(dt>1.5){rate=(r.gruppen-v.gruppen)/dt;if(s>0&&u>=0&&n>=0&&g>=0){guete=100*(n+g)/s;if(best===null||guete>best)best=guete}else guete=null;hist.push([t,guete||0]);letzte={k:d.kanal,r,t}}}
+else{if(!letzte||letzte.k!=d.kanal){best=null;hist=[]}guete=rate=null;letzte={k:d.kanal,r,t}}
+const war=D;D=d;fehl=0;rds(d.zuletzt);if(d.sender)RN[d.kanal]=d.sender;if(!erst)erst=d.version;else if(erst!=d.version&&!fd&&!id&&!neu)return location.reload();if(!fvda)favs();if(!ivda)inetl();el('weg').hidden=true;if(neu&&d.laufzeit_s<(Date.now()-neu)/1000+20){neu=0;sag('Das Radio ist wieder da.');favs();inetl();mehr()}if(war&&war.suche&&!d.suche)such();if(!d.uhr_ok&&!hol.u){hol.u=1;post('zeit?t='+Math.round(t/1000))}zeig()}
+catch(x){if(++fehl>2)el('weg').hidden=!!neu&&Date.now()-neu<180000}finally{laeuft=false}}
+
+el('mi').onclick=()=>D&&setze(D.kanal-1);el('pl').onclick=()=>D&&setze(D.kanal+1);el('vz').onclick=()=>nachbar(-1);el('nz').onclick=()=>nachbar(1);
+function fein(){const v=parseFloat(el('fe').value.replace(',','.'));if(v>=87.5&&v<=108){setze(Math.round(v*10)-875);el('fe').value='';el('fe').blur()}else sag('Bitte 87,5 bis 108 eingeben',1)}
+el('fl').onclick=fein;el('fe').onkeydown=e=>{if(e.key=='Enter')fein()};
+el('ea').onclick=async()=>{if(!D)return;if(D.an){if(!confirmAus())return}if(await post('strom?an='+(D.an?0:1)))sag(D.an?'Radio geht aus':'Radio geht an')};
+let ausT=0;function confirmAus(){if(Date.now()-ausT<4000){ausT=0;return true}ausT=Date.now();sag('Noch einmal tippen zum Ausschalten. Danach ist auch das WLAN weg, einschalten geht nur am Gerät oder per Zeitplan.');return false}
+let ltT;function lset(v){v=Math.max(0,Math.min(+el('la').max,v));el('la').value=v;el('lt').textContent=v+' von '+el('la').max;lz=Date.now();clearTimeout(ltT);ltT=setTimeout(()=>post('laut?v='+v),250)}
+el('la').oninput=()=>lset(+el('la').value);el('lm').onclick=()=>lset(+el('la').value-1);el('lp').onclick=()=>lset(+el('la').value+1);
+
+async function such(){try{const s=await holj('suchlauf');fund=s.sender;rds(fund);suchU=s.uhr;szeig();fuz();zeig()}catch(x){}}
+const stern=k=>{const da=fv.some(f=>f.kanal==k);return kn(da?'★':'☆',()=>{if(!fvda)return;if(da)fv=fv.filter(f=>f.kanal!=k);else if(fv.length>=20)return sag('Höchstens 20 Favoriten',1);else fv.push({kanal:k,name:''});fd=true;fzeig();szeig();sag('Unter „Favoriten“ noch speichern')},'s',da?'Favorit entfernen':'als Favorit merken')};
+function szeig(){const l=fund.filter(f=>!el('sn').checked||db(f.rssi)>=40).sort((a,b)=>a.kanal-b.kanal);el('su').disabled=!!suchS;el('sx').hidden=!namS;if(!suchS){el('sb').style.width='0';el('st').textContent=suchU?fund.length+' Sender gefunden'+(suchU>17e8?', '+new Date(suchU*1000).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr':''):'Noch kein Suchlauf'}
+leer('sl',...l.map(f=>{const i=mk('i');i.style.width=Math.max(0,Math.min(100,(db(f.rssi)-20)*2.2))+'%';const a=mk('span',{onclick:()=>{setze(f.kanal);geh(0)}},mk('b',{textContent:name(f.kanal)||mhz(f.kanal)+' MHz'}),mk('span',{className:'g',textContent:name(f.kanal)?'  '+mhz(f.kanal)+' MHz':f.ohne?'  ohne Namen':''}),mk('div',{className:'ba'},i));a.style.cursor='pointer';return mk('div',{className:'z'},a,mk('span',{className:'g',textContent:db(f.rssi)+' dBµV'}),stern(f.kanal))}));if(!l.length)el('sl').append(mk('span',{className:'g',textContent:'Noch keine Sender in der Liste'}))}
+let namS=false;async function suchen(){if(suchS||!await post('suchlauf'))return;suchS=Date.now();szeig();while(Date.now()-suchS<300000){await new Promise(r=>setTimeout(r,700));el('sb').style.width=Math.min(95,(Date.now()-suchS)/65)+'%';try{const s=await holj('suchlauf');fund=s.sender;suchU=s.uhr;rds(fund);const n=s.namen;namS=n.laeuft;if(namS)el('sb').style.width=100*n.nr/n.von+'%';el('st').textContent=namS?'Lese Sendernamen: '+n.nr+' von '+n.von:'Suche läuft, '+fund.length+' Sender';if(!s.laeuft&&!namS)break;if(namS)szeig()}catch(x){}}suchS=0;namS=false;letzte=null;szeig();fuz();zeig()}
+el('su').onclick=el('am').onclick=suchen;el('sx').onclick=()=>post('suchlauf/abbrechen');el('lb').onclick=()=>{la2=!la2;liz()};el('lf').oninput=liz;el('le').onclick=e=>sicher(e.target,async()=>{if(await post('lieder/leeren'))lied()});
+el('lc').onclick=()=>laden('radio-titel.csv','\ufeffZeit;Sender;Titel\r\n'+LI.map(x=>new Date(x.uhr*1000).toLocaleString('de-DE')+';'+[x.quelle,x.text].map(t=>'"'+t.replace(/"/g,'""')+'"').join(';')).join('\r\n')+'\r\n','text/csv');el('sn').onchange=szeig;
+el('ar').onclick=()=>{best=null;hist=[];zeig()};el('at').onclick=el('lx').onclick=async()=>{if(D&&await post('stumm?an='+(D.laut>0&&!D.stumm?1:0))){lz=0;hol()}};
+
+async function favs(){if(fd)return;try{const l=(await holj('favoriten')).ukw;rds(l);fv=l.map(f=>({kanal:f.kanal,name:f.name}));fvda=true;fzeig();zeig()}catch(x){}}
+function fzeig(){el('fs').disabled=!fd;leer('fv',...fv.map((f,i)=>{const n=mk('input',{value:f.name,maxLength:40,placeholder:RN[f.kanal]||'Name kommt beim Hören',oninput:()=>{f.name=n.value;fd=true;el('fs').disabled=false}});n.setAttribute('aria-label','Name für '+mhz(f.kanal)+' MHz');n.style.width='100%';
+const t=d=>()=>{const j=i+d;if(j<0||j>=fv.length)return;[fv[i],fv[j]]=[fv[j],fv[i]];fd=true;fzeig()};return mk('div',{className:'z'},mk('span',{},mk('div',{className:'g',textContent:mhz(f.kanal)+' MHz'}),n),kn('▲',t(-1),'s','nach oben'),kn('▼',t(1),'s','nach unten'),kn('✕',()=>{fv.splice(i,1);fd=true;fzeig()},'s','löschen'))}));if(!fv.length)el('fv').append(mk('span',{className:'g',textContent:fvda?'Noch keine Favoriten':'Liste wird geladen …'}));fuz()}
+function fuz(){const l=fund.filter(f=>!fv.some(v=>v.kanal==f.kanal)).sort((a,b)=>b.rssi-a.rssi);leer('fu',...l.map(f=>zeile(mhz(f.kanal)+' MHz '+name(f.kanal),mk('span',{className:'g',textContent:db(f.rssi)+' dBµV'}),stern(f.kanal))));if(!l.length)el('fu').append(mk('span',{className:'g',textContent:fund.length?'Alle gefundenen Sender sind schon Favoriten':'Erst einen Suchlauf machen'}))}
+el('fa').onclick=()=>{if(!D||!fvda)return;if(fv.some(f=>f.kanal==D.kanal))return sag('Der Sender ist schon in der Liste');if(fv.length>=20)return sag('Höchstens 20 Favoriten',1);fv.push({kanal:D.kanal,name:''});fd=true;fzeig()};
+const fsend=async()=>{const r=await post('favoriten',{liste:fv.map(f=>f.kanal+'\t'+f.name.trim()).join('\n')});if(r){fd=false;fzeig();zeig();if(r.neustart)wach();else sag('Gespeichert')}return r};el('fs').onclick=fsend;
+el('ce').onclick=()=>laden('radio-favoriten.csv','\ufeffFrequenz;Name\r\n'+fv.map(f=>mhz(f.kanal)+';"'+name(f.kanal).replace(/"/g,'""')+'"').join('\r\n')+'\r\n','text/csv');
+el('ci').onclick=()=>el('cd').click();el('cd').onchange=async()=>{const f=el('cd').files[0];if(!f)return;const l=[],t=await f.text();for(const z of t.replace(/^\ufeff/,'').split(/\r?\n/)){const m=z.match(/^\s*"?(\d{2,3}(?:[.,]\d)?)\d*"?\s*(?:[;,\t]\s*(.*))?$/);if(!m)continue;const k=Math.round(parseFloat(m[1].replace(',','.'))*10)-875;let n=(m[2]||'').trim();if(n[0]=='"')n=n.replace(/^"|"$/g,'').replace(/""/g,'"');if(k>=0&&k<=205&&!l.some(x=>x.kanal==k)&&l.length<20)l.push({kanal:k,name:n.slice(0,40)})}
+el('cd').value='';if(!l.length)return sag('Keine Sender in der Datei gefunden',1);fv=l;fd=true;fzeig();sag(l.length+' Sender gelesen, jetzt speichern')};
+
+async function inetl(){if(id)return;try{iv=(await holj('internet')).sender;ivda=true;izeig();zeig()}catch(x){}}
+let itm,isv=0,isp=Promise.resolve();
+// Änderungen an der Internetliste speichern sich selbst; ein Fehler holt den Stand des Radios zurück
+function isich(m,w){id=true;const v=++isv;clearTimeout(itm);itm=setTimeout(()=>{itm=0;isp=isp.then(async()=>{const r=await post('internet',{liste:iv.map(s=>s.name.trim()+'\t'+s.url).join('\n')});if(v!=isv)return;id=false;if(r){sag(m);zeig()}else await inetl()})},w||0)}
+function izeig(){leer('il',...iv.map((s,i)=>{const n=mk('input',{value:s.name,maxLength:40,onchange:()=>{const t=n.value.trim();if(!t)return n.value=s.name;s.name=t;isich('Umbenannt')}});n.setAttribute('aria-label','Name');n.style.width='100%';
+const t=d=>()=>{const j=i+d;if(j<0||j>=iv.length)return;[iv[i],iv[j]]=[iv[j],iv[i]];izeig();isich('Reihenfolge gespeichert',800)};return mk('div',{className:'z'},mk('span',{},n,mk('div',{className:'g',textContent:s.url})),kn('▲',t(-1),'s','nach oben'),kn('▼',t(1),'s','nach unten'),kn('✕',e=>sicher(e.target,()=>{const k=iv.indexOf(s);if(k<0)return;iv.splice(k,1);izeig();isich('Gelöscht')}),'s','löschen'))}));if(!iv.length)el('il').append(mk('span',{className:'g',textContent:ivda?'Noch keine Internetsender':'Liste wird geladen …'}))}
+function idazu(n,u){if(!ivda)return sag('Die Liste ist noch nicht geladen',1);n=n.trim().slice(0,40);u=u.trim();if(!n||!/^https?:\/\/\S{4,}$/.test(u))return sag('Bitte Name und Adresse mit http:// oder https:// eingeben',1);if(iv.some(s=>s.url==u))return sag('Der Sender ist schon in der Liste');if(iv.length>=10)return sag('Höchstens 10 Internetsender',1);iv.push({name:n,url:u});izeig();isich('Gespeichert, steht unter „Radio“');return true}
+el('ip').onclick=()=>{if(idazu(el('in').value,el('ia').value))el('in').value=el('ia').value=''};el('ix').onclick=async()=>{if(await post('internet/stopp')){letzte=null;hol()}};
+el('if').onsubmit=async e=>{e.preventDefault();const q=el('iq').value.trim();if(!q)return;leer('ie',mk('span',{className:'g',textContent:'Suche …'}));let l;try{l=await(await fetch('https://de1.api.radio-browser.info/json/stations/search?hidebroken=true&order=clickcount&reverse=true&limit=100&name='+encodeURIComponent(q),{referrerPolicy:'no-referrer'})).json()}catch(x){leer('ie');return sag('Verzeichnis nicht erreichbar',1)}
+const da=new Set(),g=u=>/^https?:\/\/[!-~]+$/.test(u||'')&&u.length<=180&&!/\.(m3u8?|pls)($|[?#])/i.test(u);l=l.map(s=>({n:s.name.trim(),b:s.bitrate,k:!s.hls&&/^(MP3|AAC\+?)$/.test(s.codec)&&s.codec,u:[s.url,s.url_resolved].find(g)})).filter(s=>s.n&&s.u&&s.k&&s.b<=192&&!da.has(s.u)&&da.add(s.u)).slice(0,20);
+leer('ie',...l.map(s=>mk('div',{className:'z'},mk('span',{},s.n,mk('div',{className:'g',textContent:s.k+(s.k=='MP3'?'':' (nur Mono)')+', '+(s.b?s.b+' kbit/s':'Bitrate unbekannt')})),kn('Dazu',()=>idazu(s.n,s.u)))));if(!l.length)leer('ie',mk('span',{className:'g',textContent:'Keine passenden Sender gefunden'}))};
+
+const hm=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),mh=t=>{const[a,b]=t.split(':');return a*60+ +b};
+[0,15,30,60,90].forEach(m=>el('tm').append(mk('button',{value:m,textContent:m?m+' min':'Aus',onclick:async()=>{if(await post('timer?min='+m)){sag(m?'Radio geht in '+m+' Minuten aus':'Timer aus');hol()}}})));
+let tage=31;['Mo','Di','Mi','Do','Fr','Sa','So'].forEach((t,i)=>el('zt').append(mk('button',{textContent:t,onclick:()=>{tage^=1<<i;tz()}})));function tz(){[...el('zt').children].forEach((b,i)=>{b.className=tage>>i&1?'an':'';b.setAttribute('aria-pressed',!!(tage>>i&1))})}
+for(let i=1;i<=32;i++)el('dl').append(mk('option',{value:i,textContent:i}));for(let i=0;i<=32;i++)el('es').append(mk('option',{value:i,textContent:i}));for(let i=1;i<=32;i++)el('ev').append(mk('option',{value:i,textContent:i==32?'32 (keine Grenze)':i}));for(const s of['eba','eho'])for(let i=6;i>=-6;i--)el(s).append(mk('option',{value:i,textContent:(i>0?'+':i<0?'−':'')+Math.abs(i)+' dB'}));
+async function einst(){try{E=await holj('einstellungen')}catch(x){return}el('eh').value=E.hell;el('ev').value=E.vmax;el('es').value=E.startlaut;el('eba').value=E.bass;el('eho').value=E.hoehen;el('eu').value=E.uhrformat;el('da').checked=!!E.ta;el('dl').value=E.talaut;el('dm').checked=!!E.tastumm;el('zp').checked=!!E.plan;if(el('irk').open)ftz();tage=E.tage;el('ze').value=hm(E.ein);el('za').value=hm(E.aus);tz()}
+const es=async f=>{const r=await post('einstellungen',f);if(r)sag('Gespeichert');else einst();return r};
+el('eh').onchange=()=>es({hell:el('eh').value});el('ev').onchange=()=>es({vmax:el('ev').value});el('es').onchange=()=>es({startlaut:el('es').value});el('eba').onchange=()=>es({bass:el('eba').value});el('eho').onchange=()=>es({hoehen:el('eho').value});
+el('da').onchange=()=>es({ta:+el('da').checked});el('dl').onchange=()=>es({talaut:el('dl').value});el('dm').onchange=()=>es({tastumm:+el('dm').checked});
+el('eu').onchange=async()=>{if(await post('uhrformat?h='+el('eu').value))wach();else einst()};
+el('zs').onclick=()=>{if(!el('ze').value||!el('za').value||el('ze').value==el('za').value)return sag('Bitte zwei verschiedene Zeiten eingeben',1);es({plan:+el('zp').checked,tage,ein:mh(el('ze').value),aus:mh(el('za').value)})};
+[[['◀ Rad','drehen?vor=0'],['Rad drücken','taste?c=1'],['Rad ▶','drehen?vor=1']],[['Scan','taste?c=13'],['Mode','taste?c=14'],['Vol.','taste?c=19']],[['Settings','taste?c=7'],['Fav.','taste?c=8'],['Info','taste?c=15']],[['Skip','taste?c=16'],['Genre','taste?c=17']]].forEach(r=>el('fb').append(mk('div',{className:'r'},...r.map(b=>kn(b[0],async()=>{await post(b[1]);dhol()})))));
+let dl=false;async function dhol(){if(dl||tab!=4||document.hidden||!el('d').closest('details').open)return;dl=true;try{const b=new Uint8Array(await(await fetch('/api/display')).arrayBuffer());if(b.length==1024){const c=el('d').getContext('2d'),m=c.createImageData(128,64);for(let i=0;i<8192;i++)m.data.set(b[i>>3]>>(7-i%8)&1?[140,200,255,255]:[20,38,170,255],i*4);c.putImageData(m,0,0)}}catch(x){}dl=false}
+el('ts').onchange=el('tf').onchange=async()=>{const a=el('ts').checked;if(await post('tastensperre?an='+(a?1+el('tf').checked:0)))sag(a?'Tasten gesperrt':'Tasten frei');hol()};
+const FT={fzur:'⏮ Zurück',fvor:'⏭ Vor',fplay:'⏯ Play/Pause',fgenre:'Genre',fskip:'Skip',fsnooze:'Snooze'};
+function ftz(){leer('ft',...Object.keys(FT).map(k=>{const w=E[k],o=[[0,'wie im Original'],[1,'nächster Sender'],[2,'voriger Sender'],[3,'UKW oder Internetradio'],[4,'in 30 Minuten aus'],...fv.map(f=>[1000+f.kanal,'UKW: '+(name(f.kanal)||mhz(f.kanal)+' MHz')]),...iv.map((s,i)=>[11+i,'Internet: '+s.name])];if(!o.some(x=>x[0]==w))o.push([w,w>=1000?'UKW: '+mhz(w-1000)+' MHz':'nicht mehr vorhanden']);
+const s=mk('select',{onchange:async()=>{if(await es({[k]:s.value}))E[k]=+s.value}},...o.map(([v,t])=>mk('option',{value:v,textContent:t})));s.value=w;s.setAttribute('aria-label',FT[k]);return zeile(FT[k],s)}))}
+el('irk').ontoggle=()=>{if(el('irk').open)einst()};
+el('us').onclick=async()=>{if(await post('zeit?t='+Math.round(Date.now()/1000)))sag('Uhr gestellt');hol()};el('dx').onchange=async()=>{await post('sperre?an='+ +el('dx').checked);hol()};
+
+async function wlan(){try{W=await holj('wlan')}catch(x){return}
+leer('wp',...W.profile.map(p=>{const z=zeile(p.ssid);if(p.aktiv)z.append(mk('span',{textContent:'verbunden'}));else z.append(kn('Verbinden',e=>sicher(e.target,()=>wsend('verbinden',{nr:p.nr,ssid:p.ssid}))),kn('Löschen',e=>sicher(e.target,()=>wsend('loeschen',{nr:p.nr,ssid:p.ssid}))));return z}));
+leer('wn',...W.netze.sort((a,b)=>b.dbm-a.dbm).map(n=>{const z=zeile(n.ssid,mk('span',{className:'g',textContent:n.geht?n.dbm+' dBm'+(n.offen?', offen':''):'nur WPA2 möglich'}));if(n.geht)z.append(kn('Wählen',()=>{el('ssid').value=n.ssid;el('psk').focus()}));return z}));
+el('ws').textContent=W.suche_laeuft?'Suche läuft …':'Netze suchen';if(W.suche_laeuft)setTimeout(wlan,2000)}
+const wsend=async(w,f)=>{const r=await post('wlan/'+w,f);if(r)wach();return r};
+el('ws').onclick=async()=>{if(await post('wlan/suche'))setTimeout(wlan,300)};el('wz').onchange=()=>el('psk').type=el('wz').checked?'text':'password';
+el('wf').onsubmit=async e=>{e.preventDefault();if(await wsend('speichern',{ssid:el('ssid').value,psk:el('psk').value,verbinden:+el('wv').checked}))el('psk').value=''};
+
+const mb=k=>k>=1024?(k/1024).toFixed(1).replace('.',',')+' MB':k+' KB';
+async function system(){if(!el('yk').open)return;let s;try{s=await holj('system')}catch(x){return}const m=D?D.speicher_kb:{},u=D?D.laufzeit_s:0,l=(a,b)=>zeile(a,mk('span',{textContent:b})),n={yd3app:'Bedienprogramm',radiod:'Webprogramm',telnetd:'Telnet',supplicant:'WLAN-Anmeldung',udhcpc:'DHCP'};
+leer('sy',l('Gerät','AudioCenter 2 (RM50)'),l('Laufzeit',(u/3600|0)+' h '+(u%3600/60|0)+' min'),l('Kernel',s.kernel),l('Last',D?String(D.last).replace('.',','):'–'),l('Arbeitsspeicher frei',mb(m.frei)+' + '+mb(m.puffer+m.cache)+' Cache von '+mb(m.gesamt)),...s.flash.map(f=>l('Speicher '+f.ort,mb(f.frei)+' frei von '+mb(f.kb))),
+l('WLAN',s.wlan.ssid?s.wlan.ssid+', '+s.wlan.dbm+' dBm':D&&D.netz.modus=='kabel'?'aus, Kabel steckt':'nicht verbunden'),l('IP-Adresse',D&&(D.netz.modus=='kabel'?D.netz.eth0:D.netz.wifi0||D.netz.eth0)||'–'),l('MAC-Adresse',s.wlan.mac),l((D&&D.netz.modus=='kabel'?'LAN':'WLAN')+'-Daten seit Start',mb(s.daten.empfangen/1024|0)+' empfangen, '+mb(s.daten.gesendet/1024|0)+' gesendet'),...Object.keys(n).map(k=>l(n[k],s.dienste[k]?'✓ läuft':'✕ läuft nicht')))}
+el('nb').onclick=e=>sicher(e.target,async()=>{if(await post('neustart'))wach()});
+const PA={s:'System',r:'Radio',n:'Netz'};[['','Alle'],['s','System'],['r','Radio'],['n','Netz'],['k','Kernel']].forEach(([a,t])=>el('pf').append(mk('button',{value:a,textContent:t,onclick:()=>{pf=a;prot()}})));
+const pz=z=>(z.uhr>17e8?new Date(z.uhr*1000).toLocaleTimeString('de-DE'):'+'+z.seit_start+' s')+'  '+PA[z.art]+': '+z.text;
+async function prot(){if(!el('pk').open)return;for(const b of el('pf').children)b.className=b.value==pf?'an':'';try{const p=el('pr');if(pf=='k')p.textContent=(await(await fetch('/api/kernel')).text()).split('\n').reverse().join('\n').trim();else{P=(await holj('protokoll')).zeilen;p.textContent=P.filter(z=>!pf||z.art==pf).reverse().map(pz).join('\n')||'Keine Einträge'}}catch(x){}}
+el('ph').onclick=()=>laden('radio-protokoll.txt',el('pr').textContent,'text/plain');el('px').onclick=async()=>{await post('protokoll/leeren');prot()};
+async function app(){let a;try{a=await holj('app')}catch(x){return null}leer('av',zeile('Läuft',mk('span',{textContent:a.version})),zeile('Letztes Update',mk('span',{textContent:a.ergebnis||'keins'})));el('ao').disabled=!a.vorige;leer('aw2',...a.verlauf.reverse().map(v=>{const m=v.match(/^(\d+) (\S+) (.*)$/);return m?zeile(new Date(m[1]*1000).toLocaleString('de-DE'),mk('span',{textContent:m[2]+' · '+(m[3].startsWith('ok')?'✓ eingespielt':m[3])})):''}));return a}
+async function appwart(){sag('Probelauf …');for(let i=0;i<20;i++){await new Promise(r=>setTimeout(r,1500));const a=await app();if(a&&!a.laeuft&&a.ergebnis&&a.ergebnis!='läuft'){if(!a.ergebnis.startsWith('ok'))return sag(a.ergebnis,1);sag('Eingespielt, Seite lädt neu');setTimeout(()=>location.reload(),6000);return}}sag('Keine Rückmeldung vom Update',1)}
+el('ah2').onclick=()=>el('af').click();el('af').onchange=async()=>{const f=el('af').files[0];el('af').value='';if(!f)return;const b=new Uint8Array(await f.slice(0,20).arrayBuffer());if(b[0]!=127||b[1]!=69||b[18]!=40||f.size>2097152)return sag('Das ist kein App-Paket für dieses Radio',1);sag('Wird übertragen …');if(await post('app/hochladen',f))appwart()};
+el('ao').onclick=e=>sicher(e.target,async()=>{if(await post('app/vorige'))appwart()});
+const SZ=' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÄÖÜäöüßéèáàóñç°·',SB='AAAAAAAAAAAAAAYYYYAYAAAAAUUUAAAAAAAUU-UU-UUAAIey8eG28IAAA4q8IeqOAAAAAcwY-s-AAAAMIQAAAAAAAAEIYYYYIEAAAQIMMMMIQAAAI8YkAAAAAAAAII-IIAAAAAAAAAAAMIQAAAAA-AAAAAAAAAAAAAYAAAACCEEIIQQAAAc22222cAAAAM8MMMM_AAAAc2GMY2-AAAAc2GcG2cAAAAGOW2_GGAAAA-w82Gm8AAAAc2w822cAAAA-2GMMYYAAAAc22c22cAAAAc22eG2cAAAAAAAYAAYAAAAAAAYAAYQgAAAMYwYMAAAAAAA8A8AAAAAAAYMGMYAAAAAAcmMYAYAAAAcymqqnwcAAAA8cU-23AAAAA828228AAAAAe2ww2cAAAAA822228AAAAA-w8w2-AAAAA-w8ww4AAAAAc2w-2eAAAAA32-223AAAAA8YYYY8AAAAAeMMss4AAAAA204827AAAAA4www2-AAAAAi22-qqAAAAA36622yAAAAAc2222cAAAAA8228w4AAAAAc2222cGAAAA822827AAAAAey8Om8AAAAA-aYYY8AAAAA32222cAAAAA32UccIAAAAArqq-cUAAAAAzeMMezAAAAAzzeMMeAAAAA-2MY2-AAAAcYYYYYYcAAAggQQIIEEAAAcMMMMMMcAAAIc2AAAAAAAAAAAAAAAA_AAYIEAAAAAAAAAAc2e2_AAAAww82228AAAAAAc2w2cAAAAOGe222fAAAAAAc2-weAAAAOY-YYY-AAAAAAb222eG8AAww82222AAAAMA8MMM_AAAAMA8MMMMM4AAww28483AAAA8MMMMM_AAAAAA8-qqqAAAAAAs2222AAAAAAc222cAAAAAA82228w4AAAAb222eGPAAAA3dYY8AAAAAAe4eH-AAAAYY-YYbOAAAAAA2222fAAAAAA22ccIAAAAAArq-eUAAAAAA7eMe3AAAAAA322UcYwAAAA-sY2-AAAAGMMYMMMGAAAAIIIIIIIAAAwYYMYYYwAAAAAasAAAAAAUA8cU-23AAAUAc2222cAAAUA32222cAAAAUAcme2_AAAAUAc222cAAAAUA2222fAAAAAc0-zz2AAAIQAc2-weAAAQIAc2-weAAAEIAcme2_AAAIEAcme2_AAAIQAc222cAAAakAs2223AAAAAAc2w2cEYAAYkYAAAAAAAAAAAYAAAAA',B6='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',BM=['Ganzes Bild','Bild und Text'];
+let S=null,bm=0,bq=null,bn=null,bgeaendert=false;
+const hexb=h=>Uint8Array.from({length:8192},(_,i)=>parseInt(h[i>>2]||'0',16)>>(3-i%4)&1);
+function bzeig(b){const c=el('bv').getContext('2d'),m=c.createImageData(128,64);for(let i=0;i<8192;i++)m.data.set(b[i]?[140,200,255,255]:[20,38,170,255],i*4);c.putImageData(m,0,0)}
+function btext(b,t){t.split('\n').slice(0,5).forEach((z,r,a)=>{const o=Math.floor((64-a.length*12)/2)+1+r*12;[...z].slice(0,12).forEach((c,i)=>{const k=SZ.indexOf(c);if(k<0)return;for(let y=0;y<11;y++){const v=B6.indexOf(SB[k*11+y]);for(let x=0;x<6;x++)if(v>>(5-x)&1)b[(o+y)*128+56+i*6+x]=1}})})}
+function bgrau(w,h,voll){const q=bq,f=(voll?Math.max:Math.min)(w/q.width,h/q.height),dw=q.width*f,dh=q.height*f,c=mk('canvas',{width:w,height:h}),x=c.getContext('2d');x.fillStyle=q.grund||(el('bi').checked?'#fff':'#000');x.fillRect(0,0,w,h);x.imageSmoothingQuality='high';let s=q.c;
+while(s.width>2*dw&&s.width>1&&s.height>1){const n=mk('canvas',{width:Math.ceil(s.width/2),height:Math.ceil(s.height/2)});n.getContext('2d').drawImage(s,0,0,n.width,n.height);s=n}
+x.drawImage(s,(w-dw)/2,(h-dh)/2,dw,dh);const d=x.getImageData(0,0,w,h).data;return Float32Array.from({length:w*h},(_,i)=>.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2])}
+function bbau(){const b=new Uint8Array(8192);if(!bq&&!(bm&&S))return null;const w=bm?54:128;
+if(bq){const g=bgrau(w,64,el('bf').checked),s=[...g].sort((a,b)=>a-b),lo=s[s.length*.02|0],hi=s[s.length*.98|0],k=hi-lo>8?255/(hi-lo):1,um=el('bi').checked,a=+el('bh').value*1.2;
+for(let i=0;i<g.length;i++){let v=(g[i]-lo)*k;g[i]=(um?255-v:v)+a}
+for(let y=0;y<64;y++)for(let x=0;x<w;x++){const i=y*w+x,n=g[i]>=128?1:0;b[y*128+x]=n;if(el('br').checked){const e=(g[i]-n*255)/16;if(x<w-1)g[i+1]+=7*e;if(y<63){if(x)g[i+w-1]+=3*e;g[i+w]+=5*e;if(x<w-1)g[i+w+1]+=e}}}}
+else{const o=hexb(S.original);for(let i=0;i<8192;i++)if(i%128<54)b[i]=o[i]}
+if(bm)btext(b,el('bt').value);return b}
+function bneu(){bgeaendert=true;bn=bbau();[...el('bm').children].forEach((k,i)=>k.className=i==bm?'an':'');el('bo').hidden=!bq;el('bx').hidden=!bm;el('bg').disabled=!bn;bzeig(bn||hexb(S?S.bild:''));el('bs').textContent=bn?'Vorschau, noch nicht gespeichert':'Wähle zuerst ein Bild aus'}
+async function start(){let s;try{s=await holj('start')}catch(x){return}S=s;el('kws').textContent=s.passwort?'Ein Passwort ist gesetzt.':'Kein Passwort gesetzt. Jeder in deinem Netz kann das Radio bedienen.';el('kwx').hidden=!s.passwort;if(document.activeElement!=el('nn'))el('nn').value=s.name==s.standard?'':s.name;leer('ng','Erreichbar als ',mk('b',{textContent:'http://'+s.name+'.local'}));
+el('bz').disabled=!s.eigenes_bild;if(bgeaendert)return;bzeig(hexb(s.bild));el('bg').disabled=true;el('bs').textContent=s.eigenes_bild?'Dein eigenes Startbild':'Eingebautes Startbild';[...el('bm').children].forEach(k=>k.className='')}
+BM.forEach((t,i)=>el('bm').append(mk('button',{textContent:t,onclick:()=>{bm=i;bneu()}})));el('bt').value='Mein Radio\n\nstartet ...';
+el('kwf').onsubmit=async e=>{e.preventDefault();const a=el('kw1').value;if(!a)return sag('Bitte ein Passwort eingeben',1);if(a!=el('kw2').value)return sag('Die beiden Eingaben sind verschieden',1);if(await post('passwort',{passwort:a})){sag('Gespeichert. Gleich fragt der Browser danach.');setTimeout(()=>location.reload(),1500)}};
+el('kwx').onclick=e=>sicher(e.target,async()=>{if(await post('passwort',{passwort:''})){sag('Passwort entfernt');start()}});
+el('nf').onsubmit=async e=>{e.preventDefault();el('nn').blur();if(await post('name',{name:el('nn').value.trim()})){sag('Gespeichert. Für den Router das Radio neu starten.');start()}};
+el('bw').onclick=()=>el('bd').click();el('bd').onchange=()=>{const f=el('bd').files[0];el('bd').value='';if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onerror=()=>{URL.revokeObjectURL(u);sag('Das Bild lässt sich nicht öffnen',1)};
+i.onload=()=>{let w=i.naturalWidth||512,h=i.naturalHeight||512;const k=Math.min(1,1024/Math.max(w,h));w=Math.max(1,Math.round(w*k));h=Math.max(1,Math.round(h*k));const c=mk('canvas',{width:w,height:h}),x=c.getContext('2d');x.drawImage(i,0,0,w,h);URL.revokeObjectURL(u);
+const d=x.getImageData(0,0,w,h).data;let n=0,a=0,mitte=0;for(let j=0;j<d.length;j+=4){const v=.299*d[j]+.587*d[j+1]+.114*d[j+2],t=d[j+3]/255;a+=v*t;n+=t;if(v>50&&v<205&&t>.5)mitte++}
+const durch=n<w*h*.98,hell=n?a/n>128:false,foto=mitte>w*h*.25;bq={c,width:w,height:h,grund:durch?hell?'#000':'#fff':''};el('bi').checked=durch?!hell:hell&&!foto;el('br').checked=foto;el('bh').value=0;el('bf').checked=false;bneu()};i.src=u};
+for(const i of['bh','bi','br','bf','bt'])el(i).oninput=bneu;
+el('bg').onclick=async()=>{if(!bn)return;let h='';for(let i=0;i<8192;i+=4)h+=(bn[i]<<3|bn[i+1]<<2|bn[i+2]<<1|bn[i+3]).toString(16);if(await post('startbild',{bild:h})){sag('Gespeichert, erscheint beim nächsten Start');bgeaendert=false;start()}};
+el('bz').onclick=e=>sicher(e.target,async()=>{if(await post('startbild',{bild:''})){bgeaendert=false;bq=null;el('bo').hidden=el('bx').hidden=true;sag('Das Original ist zurück');start()}});
+let FW=null,fl=0;
+async function firm(){try{FW=await holj('firmware')}catch(x){return null}const s=FW.stand;
+leer('fi',zeile('Installiert',mk('span',{textContent:FW.jetzt?'Firmware '+FW.jetzt:'unbekannt'})),...(FW.ergebnis?[zeile('Letztes Update',mk('span',{textContent:FW.ergebnis.split('\n')[0]}))]:[]),...(s=='bereit'?[zeile('Bereit',mk('span',{textContent:'✓ Firmware '+FW.neu+', geprüft'}))]:s=='prueft'?[zeile('Wird geprüft …','')]:FW.fehler?[zeile('Fehler',mk('span',{textContent:'✕ '+FW.fehler}))]:[]));
+el('fh').disabled=!!fl||s=='prueft'||s=='laedt';el('fr2').hidden=el('fx').hidden=s!='bereit';el('fp').hidden=!fl;return FW}
+el('fh').onclick=()=>el('fd2').click();el('fd2').onchange=async()=>{const f=el('fd2').files[0];el('fd2').value='';if(!f)return;
+const a=await f.slice(0,4).text(),b=await f.slice(-2048).text();if(a!='hsqs'||!b.startsWith('RM50-FIRMWARE-1\n'))return sag('Das ist keine Firmware für dieses Radio',1);
+fl=1;el('fb2').style.width='0';firm();const r=await new Promise(z=>{const x=new XMLHttpRequest();x.open('POST','/api/firmware/hochladen');x.setRequestHeader('X-Radio','1');x.upload.onprogress=e=>el('fb2').style.width=100*e.loaded/e.total+'%';x.onload=()=>z(x.status==200?'':x.responseText.trim()||'Hochladen fehlgeschlagen');x.onerror=()=>z('Übertragung abgebrochen');x.send(f)});
+fl=0;if(r){sag(r,1);firm();return}sag('Übertragen, wird geprüft …');for(let i=0;i<60;i++){const s=await firm();if(s&&s.stand!='prueft'){sag(s.stand=='bereit'?'Geprüft und bereit':s.fehler,s.stand!='bereit');return}await new Promise(t=>setTimeout(t,1500))}};
+el('fx').onclick=async()=>{await post('firmware/verwerfen');firm()};
+el('fg').onclick=e=>sicher(e.target,async()=>{if(await post('firmware/installieren')){neu=Date.now();el('fr2').hidden=true;sag('Das Radio startet neu und schreibt die Firmware. Bitte nicht den Stecker ziehen!')}});
+el('xe').onclick=async()=>{await einst();await favs();await inetl();await start();if(!E||!S)return;const{uhrformat,...e}=E;laden('radio-einstellungen.json',JSON.stringify({art:'radiod-einstellungen',einstellungen:e,favoriten:fv,internet:iv,name:S.name==S.standard?'':S.name,startbild:S.eigenes_bild?S.bild:''},null,1),'application/json')};
+el('xi').onclick=()=>el('xd').click();el('xd').onchange=async()=>{const f=el('xd').files[0];el('xd').value='';if(!f)return;let j;try{j=JSON.parse(await f.text())}catch(x){}if(!j||j.art!='radiod-einstellungen')return sag('Das ist keine Einstellungsdatei des Radios',1);if(j.einstellungen&&!await post('einstellungen',j.einstellungen))return;if(typeof j.name=='string'&&!await post('name',{name:j.name}))return;if(typeof j.startbild=='string'&&!await post('startbild',{bild:j.startbild}))return;bgeaendert=false;start();await einst();if(Array.isArray(j.internet)){iv=j.internet.map(s=>({name:String(s.name||''),url:String(s.url||'')}));if(!await isend())return}if(Array.isArray(j.favoriten)){fv=j.favoriten.map(f=>({kanal:+f.kanal,name:String(f.name||'')}));await fsend()}else sag('Eingelesen')};
+el('xr').onclick=e=>sicher(e.target,async()=>{if(await es({hell:-1,vmax:32,plan:0,tage:31,ein:480,aus:990,bass:0,hoehen:0,startlaut:-1,ta:0,talaut:12,tastumm:1,fzur:2,fvor:1,fplay:3,fgenre:0,fskip:0,fsnooze:4}))einst()});
+el('si').textContent=[['Ausschalten','strom?an=0'],['Lauter','lauter?um=2'],['Leiser','leiser?um=2'],['Lautstärke 10','laut?v=10'],['Stumm','stumm?an=1'],['Ton wieder an','stumm?an=0'],['Favorit 1','favorit?nr=1'],['107,6 MHz','kanal?k=201'],['Timer 30 min','timer?min=30'],['Internetsender 1','internet/spielen?nr=1'],['Zurück auf UKW','internet/stopp']].map(a=>a[0]+'\n  '+location.origin+'/api/'+a[1]).join('\n')+'\n\nEinschalten geht so nicht, weil das Radio ausgeschaltet kein WLAN hat.\nStatus lesen (GET): '+location.origin+'/api/status';
+function mehr(){einst();app();firm();start();if(el('wk').open)wlan();system();prot()}
+el('wk').ontoggle=()=>el('wk').open&&wlan();el('yk').ontoggle=system;el('pk').ontoggle=prot;el('ak').ontoggle=app;el('fk').ontoggle=firm;el('nk').ontoggle=el('bk').ontoggle=start;el('vk').ontoggle=verk;el('vf').oninput=vz;el('d').closest('details').ontoggle=dhol;
+function takt(){hol();if(tab==2)ant();if(!tab){lied();if(!(takt.n=(takt.n||0)+1&3)||!VK)verk()}if(tab==4){system();prot()}}
+document.addEventListener('visibilitychange',takt);setInterval(takt,2000);setInterval(dhol,1000);geh(+location.hash.slice(1)||0);favs().then(inetl).then(such);
+</script></body></html>

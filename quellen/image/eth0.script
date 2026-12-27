@@ -1,0 +1,26 @@
+#!/bin/sh
+# udhcpc-Skript für eth0. Im Kabelmodus ist WLAN aus, also gehören Weg ins Internet und DNS hierher.
+# Die Notadresse 192.168.250.1 gibt es nur ohne Adresse vom Router: Neben einer echten Adresse würde sie
+# zum Absender im eigenen Netz und legte damit DNS lahm (Fehler bis 1.5).
+R=${RESOLV:-/etc/resolv.conf}; T=${TMPD:-/tmp}/resolv.eth0
+case "$1" in
+	deconfig)
+		ifconfig eth0 0.0.0.0 up
+		ifconfig eth0:9 192.168.250.1 netmask 255.255.255.0 up
+		;;
+	bound|renew)
+		ifconfig eth0:9 down 2>/dev/null
+		if ! ifconfig eth0 | grep -q "inet addr:$ip "; then ifconfig eth0 "$ip" netmask "${subnet:-255.255.255.0}" up; fi
+		set -- $router
+		if [ -n "$1" ] && ! route -n | grep -q "^0\.0\.0\.0  *$1 .* eth0\$"; then
+			i=0; while [ $i -lt 5 ] && route del default dev eth0 2>/dev/null; do i=$((i + 1)); done
+			route add default gw "$1" dev eth0
+		fi
+		if [ -n "$dns" ]; then
+			{ [ -n "$domain" ] && echo "search $domain"; for n in $dns; do echo "nameserver $n"; done; } >$T
+			cmp -s $T $R || cat $T >$R # liegt im Flash, daher nur bei Änderung
+			rm -f $T
+		fi
+		;;
+esac
+exit 0

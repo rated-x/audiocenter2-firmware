@@ -1,0 +1,5 @@
+#!/bin/sh
+# Hülle um udhcpc (seit Firmware 1.3): yd3app holt die WLAN-Adresse ohne Namen. Hier kommt der Name aus "Mehr > Name im Netz" dazu.
+# Liegt in /yd3/bin und damit im Suchpfad vor /sbin. Ein später angegebenes -H hat Vorrang.
+N=$(head -n 1 /root/zusatz/name 2>/dev/null | tr -cd 'a-z0-9-' | cut -c1-24)
+exec /sbin/udhcpc -H "${N:-radio}" "$@"

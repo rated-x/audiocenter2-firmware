@@ -1,0 +1,304 @@
+diff -ur src/libfaad/sbr_dec.c lp/libfaad/sbr_dec.c
+--- src/libfaad/sbr_dec.c	2026-10-01 09:45:44.000000000 +0200
++++ lp/libfaad/sbr_dec.c	2026-12-24 12:25:58.539370128 +0100
+@@ -490,6 +490,14 @@
+         sbr->just_seeked = 0;
+     }
+ 
++#ifdef SBR_MONO_MIX
++    /* Stereo zu Mono, damit die Hoehen nur einmal gerechnet werden (sonst zu langsam fuer das Radio) */
++    {
++        uint16_t i;
++        for (i = 0; i < sbr->frame_len; i++)
++            left_chan[i] = (left_chan[i] >> 1) + (right_chan[i] >> 1);
++    }
++#endif
+     sbr->ret += sbr_process_channel(sbr, left_chan, X, 0, dont_process, downSampledSBR);
+     /* subband synthesis */
+     if (downSampledSBR)
+@@ -499,6 +507,9 @@
+         sbr_qmf_synthesis_64(sbr, sbr->qmfs[0], X, left_chan);
+     }
+ 
++#ifdef SBR_MONO_MIX
++    memcpy(right_chan, left_chan, 2 * sbr->frame_len * sizeof(real_t));
++#else
+     sbr->ret += sbr_process_channel(sbr, right_chan, X, 1, dont_process, downSampledSBR);
+     /* subband synthesis */
+     if (downSampledSBR)
+@@ -507,6 +518,7 @@
+     } else {
+         sbr_qmf_synthesis_64(sbr, sbr->qmfs[1], X, right_chan);
+     }
++#endif
+ 
+     if (sbr->bs_header_flag)
+         sbr->just_seeked = 0;
+@@ -520,7 +532,9 @@
+     }
+ 
+     sbr_save_matrix(sbr, 0);
++#ifndef SBR_MONO_MIX
+     sbr_save_matrix(sbr, 1);
++#endif
+ 
+     sbr->frame++;
+ 
+diff -ur src/libfaad/sbr_hfadj.c lp/libfaad/sbr_hfadj.c
+--- src/libfaad/sbr_hfadj.c	2026-10-01 09:45:44.000000000 +0200
++++ lp/libfaad/sbr_hfadj.c	2026-12-24 12:25:58.539924706 +0100
+@@ -40,6 +40,18 @@
+ #include "sbr_hfadj.h"
+ 
+ #include "sbr_noise.h"
++#include "syntax.h"
++
++#if defined(SBR_LOW_POWER) && defined(FIXED_POINT)
++/* fehlt in 2.11.4: Wurzel, Ein- und Ausgabe mit REAL_BITS */
++static real_t sbr_wurzel(real_t x)
++{
++    uint64_t v = x > 0 ? (uint64_t)x << REAL_BITS : 0, r = 0, b = (uint64_t)1 << 52;
++    while (b > v) b >>= 2;
++    for (; b; b >>= 2) { if (v >= r + b) { v -= r + b; r = (r >> 1) + b; } else r >>= 1; }
++    return (real_t)r;
++}
++#endif
+ 
+ 
+ /* static function declarations */
+@@ -309,6 +321,17 @@
+     REAL_CONST(0.001408194392808), REAL_CONST(0.000704269011247), REAL_CONST(0.000352177480301)
+ };
+ 
++#ifdef SBR_MONO_MIX
++/* 1 - log2(1 + 2^(-d/2)): Mittel zweier Energien, gemessen an der groesseren */
++static const real_t misch_tab[17] = { REAL_CONST(0.0000), REAL_CONST(0.2284), REAL_CONST(0.4150), REAL_CONST(0.5632), REAL_CONST(0.6781), REAL_CONST(0.7652), REAL_CONST(0.8301), REAL_CONST(0.8778), REAL_CONST(0.9125), REAL_CONST(0.9376), REAL_CONST(0.9556), REAL_CONST(0.9685), REAL_CONST(0.9776), REAL_CONST(0.9841), REAL_CONST(0.9888), REAL_CONST(0.9921), REAL_CONST(0.9944) };
++
++static uint8_t gleiches_raster(sbr_info *sbr, uint8_t l)
++{
++    return sbr->id_aac == ID_CPE && sbr->L_E[0] == sbr->L_E[1] && sbr->f[0][l] == sbr->f[1][l] &&
++        sbr->t_E[0][l] == sbr->t_E[1][l] && sbr->t_E[0][l+1] == sbr->t_E[1][l+1];
++}
++#endif
++
+ static real_t find_log2_E(sbr_info *sbr, uint8_t k, uint8_t l, uint8_t ch)
+ {
+     /* check for coupled energy/noise data */
+@@ -340,12 +363,28 @@
+ 
+         /* tmp / pan in log2 */
+         tmp = (7 << REAL_BITS) + (e << (REAL_BITS-amp0));
++#ifdef SBR_MONO_MIX
++        (void)pan;
++        return tmp - REAL_PRECISION;
++#endif
+         return tmp - pan;
+     } else {
+         int16_t e = sbr->E[ch][k][l];
+         uint8_t amp = (sbr->amp_res[ch]) ? 0 : 1;
+         if (e < 0 || (e >> amp) >= 64)
+             return LOG2_MIN_INF;
++#ifdef SBR_MONO_MIX
++        if (gleiches_raster(sbr, l))
++        {
++            int16_t e2 = sbr->E[1][k][l];
++            uint8_t amp2 = (sbr->amp_res[1]) ? 0 : 1;
++            if (e2 >= 0 && (e2 >> amp2) < 64)
++            {
++                int16_t h = e << (1 - amp), h2 = e2 << (1 - amp2), d = h > h2 ? h - h2 : h2 - h;
++                return 6 * REAL_PRECISION + max(h, h2) * (REAL_PRECISION >> 1) - misch_tab[min(d, 16)];
++            }
++        }
++#endif
+         return 6 * REAL_PRECISION + e * (REAL_PRECISION >> amp);
+     }
+ }
+@@ -377,6 +416,10 @@
+ 
+         /* tmp / pan in log2 */
+         tmp = (7 - q) * REAL_PRECISION;
++#ifdef SBR_MONO_MIX
++        (void)pan;
++        return tmp - REAL_PRECISION;
++#endif
+         return tmp - pan;
+     } else {
+         int32_t q = sbr->Q[ch][k][l];
+@@ -442,6 +485,9 @@
+         if ((sbr->Q[0][k][l] >= 0) && (sbr->Q[0][k][l] <= 30) &&
+             (sbr->Q[1][k][l] >= 0) && (sbr->Q[1][k][l] <= 24))
+         {
++#ifdef SBR_MONO_MIX
++            return log_Qplus1_pan[sbr->Q[0][k][l]][6];
++#endif
+             if (ch == 0)
+             {
+                 return log_Qplus1_pan[sbr->Q[0][k][l]][sbr->Q[1][k][l] >> 1];
+@@ -720,7 +766,7 @@
+                 /* sqrt() will be done after the aliasing reduction to save a
+                  * few multiplies
+                  */
+-                adj->G_lim_boost[l][m] = pow2_fix(G_lim[m] + G_boost);
++                adj->G_lim_boost[l][m] = pow2_fix(min(G_lim[m] + G_boost, REAL_CONST(16)));
+ #endif
+                 adj->Q_M_lim_boost[l][m] = pow2_fix((Q_M_lim[m] + G_boost) >> 1);
+ 
+@@ -1465,7 +1511,12 @@
+ static void aliasing_reduction(sbr_info *sbr, sbr_hfadj_info *adj, real_t *deg, uint8_t ch)
+ {
+     uint8_t l, k, m;
++#ifdef FIXED_POINT
++    int64_t E_total, E_total_est, acc; /* 32 Bit liefen ueber */
++    real_t G_target;
++#else
+     real_t E_total, E_total_est, G_target, acc;
++#endif
+ 
+     for (l = 0; l < sbr->L_E[ch]; l++)
+     {
+@@ -1481,7 +1532,7 @@
+                 /* E_total: integer */
+                 E_total_est += sbr->E_curr[ch][m-sbr->kx][l];
+ #ifdef FIXED_POINT
+-                E_total += MUL_Q2(sbr->E_curr[ch][m-sbr->kx][l], adj->G_lim_boost[l][m-sbr->kx]);
++                E_total += ((int64_t)sbr->E_curr[ch][m-sbr->kx][l] * adj->G_lim_boost[l][m-sbr->kx]) >> REAL_BITS;
+ #else
+                 E_total += sbr->E_curr[ch][m-sbr->kx][l] * adj->G_lim_boost[l][m-sbr->kx];
+ #endif
+@@ -1493,7 +1544,7 @@
+                 G_target = 0;
+             } else {
+ #ifdef FIXED_POINT
+-                G_target = (((int64_t)(E_total))<<Q2_BITS)/(E_total_est + EPS);
++                { int64_t q = (E_total << REAL_BITS) / (E_total_est + EPS); G_target = (real_t)min(q, (int64_t)0x40000000); }
+ #else
+                 G_target = E_total / (E_total_est + EPS);
+ #endif
+@@ -1517,7 +1568,7 @@
+ 
+                 /* acc: integer */
+ #ifdef FIXED_POINT
+-                acc += MUL_Q2(adj->G_lim_boost[l][m-sbr->kx], sbr->E_curr[ch][m-sbr->kx][l]);
++                acc += ((int64_t)adj->G_lim_boost[l][m-sbr->kx] * sbr->E_curr[ch][m-sbr->kx][l]) >> REAL_BITS;
+ #else
+                 acc += adj->G_lim_boost[l][m-sbr->kx] * sbr->E_curr[ch][m-sbr->kx][l];
+ #endif
+@@ -1529,7 +1580,7 @@
+                 acc = 0;
+             } else {
+ #ifdef FIXED_POINT
+-                acc = (((int64_t)(E_total))<<Q2_BITS)/(acc + EPS);
++                acc = min((E_total << REAL_BITS) / (acc + EPS), (int64_t)0x40000000);
+ #else
+                 acc = E_total / (acc + EPS);
+ #endif
+@@ -1537,7 +1588,7 @@
+             for(m = sbr->f_group[l][(k<<1)]; m < sbr->f_group[l][(k<<1) + 1]; m++)
+             {
+ #ifdef FIXED_POINT
+-                adj->G_lim_boost[l][m-sbr->kx] = MUL_Q2(acc, adj->G_lim_boost[l][m-sbr->kx]);
++                { int64_t q = (acc * adj->G_lim_boost[l][m-sbr->kx]) >> REAL_BITS; adj->G_lim_boost[l][m-sbr->kx] = (real_t)min(q, (int64_t)0x7fffffff); }
+ #else
+                 adj->G_lim_boost[l][m-sbr->kx] = acc * adj->G_lim_boost[l][m-sbr->kx];
+ #endif
+@@ -1553,7 +1604,7 @@
+                  m < sbr->f_table_lim[sbr->bs_limiter_bands][k+1]; m++)
+             {
+ #ifdef FIXED_POINT
+-                 adj->G_lim_boost[l][m] = SBR_SQRT_Q2(adj->G_lim_boost[l][m]);
++                 adj->G_lim_boost[l][m] = sbr_wurzel(adj->G_lim_boost[l][m]);
+ #else
+                  adj->G_lim_boost[l][m] = sqrt(adj->G_lim_boost[l][m]);
+ #endif
+diff -ur src/libfaad/sbr_hfgen.c lp/libfaad/sbr_hfgen.c
+--- src/libfaad/sbr_hfgen.c	2026-10-01 09:45:44.000000000 +0200
++++ lp/libfaad/sbr_hfgen.c	2026-12-24 12:14:18.189583713 +0100
+@@ -205,8 +205,7 @@
+     uint8_t offset = sbr->tHFAdj;
+ #ifdef FIXED_POINT
+     const real_t rel = FRAC_CONST(0.999999); // 1 / (1 + 1e-6f);
+-    uint32_t maxi = 0;
+-    uint32_t pow2, exp;
++    uint32_t mask, exp, rnd;
+ #else
+     const real_t rel = 1 / (1 + 1e-6f);
+ #endif
+@@ -227,12 +226,13 @@
+     /* improves accuracy */
+     if (exp > 0)
+         exp -= 1;
++    rnd = exp ? 1u << (exp-1) : 0;
+ 
+     for (j = offset; j < len + offset; j++)
+     {
+-        real_t buf_j = ((QMF_RE(buffer[j][bd])+(1<<(exp-1)))>>exp);
+-        real_t buf_j_1 = ((QMF_RE(buffer[j-1][bd])+(1<<(exp-1)))>>exp);
+-        real_t buf_j_2 = ((QMF_RE(buffer[j-2][bd])+(1<<(exp-1)))>>exp);
++        real_t buf_j = ((QMF_RE(buffer[j][bd])+(real_t)rnd)>>exp);
++        real_t buf_j_1 = ((QMF_RE(buffer[j-1][bd])+(real_t)rnd)>>exp);
++        real_t buf_j_2 = ((QMF_RE(buffer[j-2][bd])+(real_t)rnd)>>exp);
+ 
+         /* normalisation with rounding */
+         r01 += MUL_R(buf_j, buf_j_1);
+@@ -240,11 +240,11 @@
+         r11 += MUL_R(buf_j_1, buf_j_1);
+     }
+     RE(ac->r12) = r01 -
+-        MUL_R(((QMF_RE(buffer[len+offset-1][bd])+(1<<(exp-1)))>>exp), ((QMF_RE(buffer[len+offset-2][bd])+(1<<(exp-1)))>>exp)) +
+-        MUL_R(((QMF_RE(buffer[offset-1][bd])+(1<<(exp-1)))>>exp), ((QMF_RE(buffer[offset-2][bd])+(1<<(exp-1)))>>exp));
++        MUL_R(((QMF_RE(buffer[len+offset-1][bd])+(real_t)rnd)>>exp), ((QMF_RE(buffer[len+offset-2][bd])+(real_t)rnd)>>exp)) +
++        MUL_R(((QMF_RE(buffer[offset-1][bd])+(real_t)rnd)>>exp), ((QMF_RE(buffer[offset-2][bd])+(real_t)rnd)>>exp));
+     RE(ac->r22) = r11 -
+-        MUL_R(((QMF_RE(buffer[len+offset-2][bd])+(1<<(exp-1)))>>exp), ((QMF_RE(buffer[len+offset-2][bd])+(1<<(exp-1)))>>exp)) +
+-        MUL_R(((QMF_RE(buffer[offset-2][bd])+(1<<(exp-1)))>>exp), ((QMF_RE(buffer[offset-2][bd])+(1<<(exp-1)))>>exp));
++        MUL_R(((QMF_RE(buffer[len+offset-2][bd])+(real_t)rnd)>>exp), ((QMF_RE(buffer[len+offset-2][bd])+(real_t)rnd)>>exp)) +
++        MUL_R(((QMF_RE(buffer[offset-2][bd])+(real_t)rnd)>>exp), ((QMF_RE(buffer[offset-2][bd])+(real_t)rnd)>>exp));
+ #else
+     for (j = offset; j < len + offset; j++)
+     {
+diff -ur src/libfaad/specrec.c lp/libfaad/specrec.c
+--- src/libfaad/specrec.c	2026-10-01 09:45:44.000000000 +0200
++++ lp/libfaad/specrec.c	2026-12-24 13:01:17.922178701 +0100
+@@ -1322,6 +1322,32 @@
+     if (hDecoder->object_type != SSR)
+     {
+ #endif
++#ifdef SBR_MONO_MIX
++    if (hDecoder->object_type == LC)
++    {
++        /* Mono: die Ruecktransformation ist linear, also vorher mischen. Die gemeinsame Ueberlappung liegt bei Kanal 1 */
++        const uint8_t c0 = cpe->channel, c1 = (uint8_t)cpe->paired_channel;
++        const uint16_t n = hDecoder->frameLength;
++        uint16_t i;
++        real_t *o0 = hDecoder->time_out[c0], *o1 = hDecoder->time_out[c1], *f0 = hDecoder->fb_intermed[c0], *f1 = hDecoder->fb_intermed[c1];
++        if (ics1->window_sequence == ics2->window_sequence && ics1->window_shape == ics2->window_shape &&
++            hDecoder->window_shape_prev[c0] == hDecoder->window_shape_prev[c1])
++        {
++            for (i = 0; i < n; i++) spec_coef1[i] = (spec_coef1[i] >> 1) + (spec_coef2[i] >> 1);
++            ifilter_bank(hDecoder->fb, ics1->window_sequence, ics1->window_shape, hDecoder->window_shape_prev[c0],
++                spec_coef1, o0, f0, hDecoder->object_type, n);
++        } else {
++            for (i = 0; i < n; i++) { spec_coef1[i] >>= 1; spec_coef2[i] >>= 1; }
++            memset(f1, 0, n * sizeof(real_t));
++            ifilter_bank(hDecoder->fb, ics1->window_sequence, ics1->window_shape, hDecoder->window_shape_prev[c0],
++                spec_coef1, o0, f0, hDecoder->object_type, n);
++            ifilter_bank(hDecoder->fb, ics2->window_sequence, ics2->window_shape, hDecoder->window_shape_prev[c1],
++                spec_coef2, o1, f1, hDecoder->object_type, n);
++            for (i = 0; i < n; i++) { o0[i] += o1[i]; f0[i] += f1[i]; }
++        }
++        memcpy(o1, o0, n * sizeof(real_t));
++    } else {
++#endif
+         ifilter_bank(hDecoder->fb, ics1->window_sequence, ics1->window_shape,
+             hDecoder->window_shape_prev[cpe->channel], spec_coef1,
+             hDecoder->time_out[cpe->channel], hDecoder->fb_intermed[cpe->channel],
+@@ -1330,6 +1356,9 @@
+             hDecoder->window_shape_prev[cpe->paired_channel], spec_coef2,
+             hDecoder->time_out[cpe->paired_channel], hDecoder->fb_intermed[cpe->paired_channel],
+             hDecoder->object_type, hDecoder->frameLength);
++#ifdef SBR_MONO_MIX
++    }
++#endif
+ #ifdef SSR_DEC
+     } else {
+         ssr_decode(&(ics1->ssr), hDecoder->fb, ics1->window_sequence, ics1->window_shape,
