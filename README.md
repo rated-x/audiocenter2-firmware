@@ -1,6 +1,6 @@
 # AudioCenter 2: eigene Firmware für das WLAN-Radio von 1&1
 
-![Startbild der Firmware](bilder/start.png)
+![Das 1&1 AudioCenter 2 von vorn](bilder/audiocenter2.jpg)
 
 Das **1&1 AudioCenter 2** (baugleich mit dem **Sagemcom RM50**) ist ein WLAN- und UKW-Radio, dessen letzte offizielle Firmware von 2012 stammt. Dieses Projekt gibt ihm eine Weboberfläche fürs Handy, eigene Internetsender, Verkehrsmeldungen und behebt einen Fehler, der das Radio einfrieren ließ.
 
@@ -9,6 +9,12 @@ Das Radio bleibt dabei ein Radio: Tasten, Drehrad und Anzeige funktionieren wie 
 > **Vor dem Einspielen lesen:** Du veränderst dein Gerät auf eigene Gefahr. Die Originalfassung des Bereichs, der überschrieben wird, lässt sich vorher **nicht** vom Radio sichern. Zurück geht es nur auf die offizielle Firmware V0.45 von Sagemcom. Mehr dazu in der [Anleitung zum Einspielen](doku/einspielen.md).
 
 ## So sieht es aus
+
+Beim Einschalten begrüßt dich das Startbild der Firmware:
+
+<img src="bilder/start.png" alt="Startbild der Firmware" width="384">
+
+Bedient wird das Radio am Gerät oder im Browser:
 
 | UKW | Internetradio | Verkehrsmeldungen | Antenne ausrichten | Eigenes Startbild |
 |:---:|:---:|:---:|:---:|:---:|
