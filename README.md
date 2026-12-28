@@ -16,34 +16,72 @@ Beim Einschalten begrüßt dich das Startbild der Firmware:
 
 Bedient wird das Radio am Gerät oder im Browser:
 
-| UKW | Internetradio | Verkehrsmeldungen | Antenne ausrichten | Eigenes Startbild |
-|:---:|:---:|:---:|:---:|:---:|
-| ![Reiter Radio mit Sender, Lautstärke und Favoriten](bilder/radio.png) | ![Internetradio mit Sender und laufendem Titel](bilder/internet.png) | ![Liste mit Verkehrsmeldungen](bilder/verkehr.png) | ![Reiter Antenne mit Empfangsqualität](bilder/antenne.png) | ![Startbild mit eigenem Text gestalten](bilder/startbild.png) |
+| UKW | Internetradio | Verkehrsmeldungen | Antenne ausrichten |
+|:---:|:---:|:---:|:---:|
+| ![Reiter Radio mit Sender, Lautstärke und Favoriten](bilder/radio.png) | ![Internetradio mit Sender und laufendem Titel](bilder/internet.png) | ![Liste mit Verkehrsmeldungen](bilder/verkehr.png) | ![Reiter Antenne mit Empfangsqualität](bilder/antenne.png) |
 
-## Was die Firmware kann
+Der Reiter „Mehr“ enthält alle Einstellungen:
 
-**Hören**
-- UKW und Internetradio im Browser bedienen: Sender, Lautstärke, Ein/Aus, Suchlauf, Favoriten
-- Eigene Internetsender suchen oder eintragen, MP3 in Stereo und AAC in Mono
-- Infrarot-Fernbedienung: Sender blättern, zwischen UKW und Internetradio wechseln, Einschlaftimer. Sechs Tasten sind frei belegbar.
-- Einschlaftimer und Zeitplan zum Ein- und Ausschalten
-- „Welches Lied war das?“: Liste der gespielten Titel, auch als CSV
+| Timer und Zeitplan | Alle Bereiche | Anzeige und Klang | Eigenes Startbild |
+|:---:|:---:|:---:|:---:|
+| ![Einschlaf-Timer und Zeitplan](bilder/mehr.png) | ![Liste der Bereiche im Reiter Mehr](bilder/mehr-liste.png) | ![Helligkeit, Uhr, Lautstärke, Bass und Höhen](bilder/mehr-klang.png) | ![Startbild mit eigenem Text gestalten](bilder/startbild.png) |
+
+| Fernbedienung belegen | Tasten am Gerät | Name und WLAN | Siri und Kurzbefehle |
+|:---:|:---:|:---:|:---:|
+| ![Sechs Tasten der Fernbedienung frei belegen](bilder/mehr-fernbedienung.png) | ![Anzeige des Radios und seine Tasten im Browser](bilder/mehr-tasten.png) | ![Name im Netz und WLAN wechseln](bilder/mehr-wlan.png) | ![Adressen für Kurzbefehle](bilder/mehr-siri.png) |
+
+## Alle Funktionen
+
+**Radio hören**
+- UKW und Internetradio im Browser bedienen: Sender, Frequenz, Lautstärke, Stumm, Ein/Aus (Einschalten am Gerät oder per Zeitplan)
+- Bis zu 20 UKW-Favoriten: sortieren, umbenennen, als CSV-Datei sichern und einlesen
+- Suchlauf mit Sendernamen, auf Wunsch nur starke Sender
+- „Zuletzt gehört“ und „Welches Lied war das?“: Liste der letzten 200 Titel mit Suche, YouTube-Link und CSV-Export
+
+**Internetradio**
+- Bis zu 10 eigene Sender, auch am Radio selbst wählbar
+- Sendersuche über das Verzeichnis radio-browser.info
+- MP3 in Stereo, AAC in Mono, auch HTTPS-Adressen
+- Sender und laufender Titel in der Anzeige des Radios
 
 **UKW und RDS**
-- Sendername und Radiotext mit Umlauten, lange Titel laufen als Laufschrift durch die Anzeige
-- Verkehrsmeldungen (TMC) mit Straße, Ort und Richtung, ganz ohne Internet
-- Bei Verkehrsdurchsagen auf Wunsch lauter stellen und danach wieder zurück
-- Empfangsqualität live anzeigen, um die Antenne auszurichten
+- Sendername und Radiotext mit Umlauten, lange Titel als Laufschrift
+- Empfangsqualität live mit Verlauf, um die Antenne auszurichten
+- Andere Frequenzen desselben Senders anzeigen und antippen
+- Sauberer Ton auch bei kleiner Lautstärke
 
-**Netz und Gerät**
+**Verkehr**
+- Verkehrsmeldungen (TMC) mit Straße, Ort und Richtung, ganz ohne Internet und mit Suche
+- Bei Verkehrsdurchsagen auf Wunsch lauter stellen und danach wieder zurück, auch bei stummem Radio
+
+**Timer und Zeitplan**
+- Einschlaf-Timer mit 15, 30, 60 oder 90 Minuten
+- Zeitplan zum Ein- und Ausschalten nach Wochentagen
+
+**Anzeige und Klang**
+- Displayhelligkeit, Uhr mit 12 oder 24 Stunden
+- Höchste Lautstärke und Lautstärke beim Einschalten festlegen
+- Bass und Höhen für Internetradio
+- Eigenes Startbild aus einem Foto oder Logo, auch mit Text
+
+**Fernbedienung und Tasten**
+- Infrarot-Fernbedienung mit sechs frei belegbaren Tasten: Sender blättern, UKW oder Internetradio, bestimmter Sender, Einschlaf-Timer
+- Anzeige des Radios live im Browser, dazu Drehrad und Tasten zum Antippen
+- Tastensperre für das Gerät und auf Wunsch auch für die Fernbedienung
+
+**Netz**
 - WLAN im Browser wechseln. Klappt die neue Verbindung nicht, kommen nach rund 4 Minuten die alten Einstellungen zurück.
 - LAN statt WLAN: Netzwerkkabel einstecken genügt, WLAN ist dann aus. Beim Ein- und Ausstecken startet das Radio neu und ist nach etwa einer Minute wieder da (nur mit dem Kernel von 1&1).
 - Eigener Name im Netz, erreichbar als `http://NAME.local`
 - Datensperre für den iPhone-Hotspot: Das Radio holt sich nur die Uhrzeit und verbraucht danach kein Datenvolumen
-- Eigenes Startbild aus einem Foto oder Logo
-- Firmware-Updates über die Webseite, ohne USB-Kabel
-- Steuerung per Kurzbefehl, also auch mit Siri
 - Auf Wunsch ein Passwort für Webseite und Telnet
+- Steuerung per Kurzbefehl, also auch mit Siri, oder über die [HTTP-Schnittstelle](doku/technik.md#radiod)
+
+**Wartung**
+- Firmware-Updates über die Webseite, ohne USB-Kabel
+- Einstellungen exportieren, importieren und zurücksetzen
+- Systemwerte und Protokoll im Browser ansehen
+- Notfallmodus mit Telnet über LAN, falls sonst nichts mehr geht
 
 **Behobener Fehler:** Im Original-Kernel kann der Treiber für den Tuner endlos auf den Bus warten. Dann frieren Anzeige und Tasten ein, bis man den Stecker zieht. Die Firmware behebt das bei jedem Start im Arbeitsspeicher und startet das Radio im Notfall selbst neu. Einzelheiten stehen unter [Technik](doku/technik.md#der-hänger-im-tunertreiber).
 
